@@ -727,7 +727,7 @@ footer{background:var(--teal-deep);color:#DCE8E2;padding:64px 0 40px}
 </footer>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('faq').before(document.getElementById('contact'));document.querySelector('nav[aria-label="Footer"] a[href="#faq"]').before(document.querySelector('nav[aria-label="Footer"] a[href="#contact"]'));document.getElementById('year').textContent = new Date().getFullYear();
 
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
