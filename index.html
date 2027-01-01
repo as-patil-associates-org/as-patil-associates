@@ -332,7 +332,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--copper);outline-off
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 section{padding:88px 0}
 .sec-head{max-width:720px;margin-bottom:48px}
-.sec-head h2{font-size:clamp(2.2rem,5vw,3.1rem)}
+.sec-head h1,.sec-head h2{font-size:clamp(2.2rem,5vw,3.1rem)}
 .sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.04rem}
 .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-dark);margin:0 0 14px}
 .rule{width:56px;height:2px;background:var(--copper);margin-top:20px;position:relative}
@@ -617,7 +617,7 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="A S Patil and Associates — home">
+    <a class="brand" href="#about" aria-label="A S Patil and Associates — home">
       <img src="/ca-india-logo.jpg" alt="CA India logo" style="background:#fff" width="560" height="466">
       <span><b>A S Patil &amp; Associates</b><span class="brand-sub">Chartered Accountants</span></span>
     </a>
@@ -627,28 +627,11 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 </header>
 
 <main id="main">
-<div class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <img class="hero-logo" src="/ca-india-logo.jpg" alt="CA India logo" width="196" height="172"><p class="eyebrow">Chartered Accountants · Hadapsar, Pune</p>
-      <h1>Audit, tax, accounting and <em>compliance services</em></h1>
-      <div class="rule"></div>
-      <p class="lead">Ten areas of practice including audit, taxation, GST, accounting, corporate compliance and FEMA in Hadapsar, Pune. <span class="firm">A S Patil &amp; Associates is a firm of Chartered Accountants based in Hadapsar, Pune.</span></p>
-      <div class="hero-actions">
-        <a class="btn btn-call" href="#services">Our Services</a>
-        <a class="btn btn-plain" href="#founder">Meet the Founder</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="strip" aria-label="Areas of practice"><div class="wrap"><ul><li>Audit</li><li>Direct Tax</li><li>GST</li><li>Accounting</li><li>Corporate Compliance</li><li>Business Setup</li><li>FEMA</li><li>Advisory</li><li>Banking Finance</li><li>Registrations</li></ul></div></div>
-
 <section id="about" aria-labelledby="about-heading">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">About the firm</p>
-      <h2 id="about-heading">About A S Patil &amp; Associates</h2>
+      <h1 id="about-heading">About A S Patil &amp; Associates</h1>
       <div class="rule"></div>
     </div>
     <div class="intro-grid">
@@ -698,7 +681,7 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="foot-logo" href="#top" aria-label="A S Patil and Associates — back to top">
+      <a class="foot-logo" href="#about" aria-label="A S Patil and Associates — back to top">
         <img src="/ca-india-logo.jpg" alt="CA India logo" style="background:#fff" width="800" height="800" loading="lazy">
       </a>
       <nav aria-label="Footer"><a href="#about">About</a><a href="#founder">Founder</a><a href="#services">Areas of Service</a><a href="#arthgyan">Arthgyan</a><a href="#career">Career</a><a href="#contact">Contact Us</a></nav>
@@ -723,8 +706,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   // Tag elements for a short, subtle scroll-in reveal; siblings stagger slightly.
   var groups = [
-    '.hero .eyebrow, .hero h1, .hero .rule, .hero .lead, .hero-actions',
-    '.strip li',
     '.sec-head',
     '.intro-grid > div:first-child p',
     '.fact-box',
