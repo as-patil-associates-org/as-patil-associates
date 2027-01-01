@@ -335,6 +335,26 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 .icon-link{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:1.25rem;color:#fff;background:var(--teal)}
 .icon-link.wa{background:#25D366}.icon-link.mail{background:#EA4335}.icon-link.in{background:#0A66C2}.icon-link.map{background:#fff;color:#EA4335;border:1.5px solid var(--line)}
 @media(max-width:860px){.founder-grid,.contact-wrap{grid-template-columns:1fr}.role-grid{grid-template-columns:1fr}.svc-item ul{columns:1;padding-left:24px}.form{grid-template-columns:1fr}}
+
+/* === Design fix: founder circle, accordion plus, official contact icons === */
+.founder-photo-wrap{width:min(340px,86vw);aspect-ratio:1;margin:auto;border-radius:50%;padding:10px;background:linear-gradient(145deg,#fff,#F3E9D8);border:1.5px solid var(--copper-soft);box-shadow:0 24px 48px rgba(9,56,50,.18),0 4px 14px rgba(9,56,50,.10)}
+.founder-photo{width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:center 38%;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(9,56,50,.08);display:block}
+.svc-item summary{position:relative;padding:22px 56px 22px 6px;align-items:center;line-height:1.25}
+.svc-item summary .num{flex:none;width:34px;text-align:left}
+.svc-item summary::after{content:"";position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;margin:0;border:1.5px solid var(--copper);border-radius:50%;background-color:transparent;background-image:linear-gradient(var(--copper-dark),var(--copper-dark)),linear-gradient(var(--copper-dark),var(--copper-dark));background-size:14px 2px,2px 14px;background-position:center;background-repeat:no-repeat;transition:transform .35s ease,background-color .25s ease}
+.svc-item summary:hover::after{background-color:var(--teal-soft)}
+.svc-item[open] summary::after{transform:translateY(-50%) rotate(180deg);background-color:var(--teal);border-color:var(--teal);background-image:linear-gradient(#FAF6F0,#FAF6F0);background-size:14px 2px}
+.svc-item ul{padding-bottom:26px}
+.icon-row{gap:18px}
+.icon-link{width:64px;height:64px;padding:0;box-shadow:0 10px 24px rgba(9,56,50,.14);transition:transform .22s ease,box-shadow .22s ease}
+.icon-link:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(9,56,50,.20)}
+.icon-link:active{transform:translateY(-1px) scale(.97)}
+.icon-link svg{width:32px;height:32px;display:block}
+.icon-link.mail{background:#fff;border:1.5px solid var(--line)}
+.icon-link.wa{background:#25D366}
+.icon-link.in{background:#0A66C2}
+.icon-link.map{background:#fff;border:1.5px solid var(--line)}
+@media(max-width:620px){.svc-item summary{font-size:1.34rem;padding-right:52px}.icon-link{width:58px;height:58px}.icon-link svg{width:29px;height:29px}}
 </style>
 </head>
 <body>
@@ -396,7 +416,7 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
   </div>
 </section>
 
-<section class="founder" id="founder" aria-labelledby="founder-heading"><div class="wrap"><div class="founder-grid"><div><p class="eyebrow">Meet the Founder</p><h2 id="founder-heading" style="font-size:clamp(2.2rem,5vw,3.1rem)">CA Ajinkya Sampatrao Patil</h2><div class="rule"></div><p>A S Patil &amp; Associates was founded by CA Ajinkya Sampatrao Patil. The office is at Bhekrainagar, Phursungi, in Hadapsar, Pune.</p><p>The firm works with proprietorships, partnership firms, LLPs, private limited companies and salaried individuals in manufacturing, trading, services and retail.</p></div><div><img class="founder-photo" src="/founder.jpg" alt="CA Ajinkya Sampatrao Patil" width="800" height="800" loading="lazy"></div></div></div></section>
+<section class="founder" id="founder" aria-labelledby="founder-heading"><div class="wrap"><div class="founder-grid"><div><p class="eyebrow">Meet the Founder</p><h2 id="founder-heading" style="font-size:clamp(2.2rem,5vw,3.1rem)">CA Ajinkya Sampatrao Patil</h2><div class="rule"></div><p>A S Patil &amp; Associates was founded by CA Ajinkya Sampatrao Patil. The office is at Bhekrainagar, Phursungi, in Hadapsar, Pune.</p><p>The firm works with proprietorships, partnership firms, LLPs, private limited companies and salaried individuals in manufacturing, trading, services and retail.</p></div><div><div class="founder-photo-wrap"><img class="founder-photo" src="/founder.jpg" alt="CA Ajinkya Sampatrao Patil" width="800" height="800" loading="lazy"></div></div></div></div></section>
 
 <section class="services" id="services" aria-labelledby="services-heading"><div class="wrap"><div class="sec-head"><p class="eyebrow">Our Professional Expertise</p><h2 id="services-heading">Areas of Service</h2><p>Professional expertise. Practical solutions. Ten practice areas.</p><div class="rule"></div></div><div class="svc-list"><details class="svc-item" open><summary><span class="num">01</span>Auditing &amp; Assurance</summary><ul><li>Statutory Audit</li><li>Tax Audit u/s 44AB</li><li>Internal Audit</li><li>GST Audit &amp; Reconciliation Review</li><li>Stock Audit</li><li>Concurrent Audit</li><li>Management Audit</li><li>Due Diligence</li><li>Certification &amp; Attestation Services</li><li>Audit Documentation &amp; Reporting</li></ul></details><details class="svc-item"><summary><span class="num">02</span>Direct Taxation</summary><ul><li>Income Tax Return Filing</li><li>Tax Planning &amp; Advisory</li><li>TDS/TCS Compliance</li><li>Advance Tax Planning</li><li>Capital Gains Tax Advisory</li><li>Tax Notices &amp; Assessments</li><li>Rectification &amp; Revision of Returns</li><li>Representation before Income Tax Authorities</li><li>Lower / Nil TDS Certificate Assistance</li><li>Form 15CA/15CB Certification</li></ul></details><details class="svc-item"><summary><span class="num">03</span>GST Advisory &amp; Compliance</summary><ul><li>GST Registration and Amendment</li><li>GST Return Preparation &amp; Filing</li><li>GSTR-1 and GSTR-3B Compliance</li><li>GST Reconciliation</li><li>ITC Review</li><li>GST Annual Return (GSTR-9)</li><li>GST Refund Assistance</li><li>GST Notices and Departmental Correspondence</li><li>GST Advisory and Compliance Review</li></ul></details><details class="svc-item"><summary><span class="num">04</span>Accounting &amp; Financial Reporting</summary><ul><li>Bookkeeping &amp; Accounting Services</li><li>Preparation of Financial Statements</li><li>Ledger Scrutiny &amp; Account Finalisation</li><li>Bank Reconciliation</li><li>Accounts Payable &amp; Receivable Management</li><li>Payroll Processing Assistance</li><li>MIS &amp; Management Reporting</li><li>Budgeting and Financial Analysis</li><li>Accounting System Setup &amp; Review</li><li>Support during Audit and Financial Closure</li></ul></details><details class="svc-item"><summary><span class="num">05</span>Corporate &amp; LLP Compliance</summary><ul><li>ROC and MCA Annual Filings</li><li>Event-Based MCA Filings</li><li>Annual Compliance for Companies and LLPs</li><li>Director and Designated Partner Compliance</li><li>Statutory Registers and Records Maintenance</li><li>Board Meeting and AGM Documentation Support</li><li>Appointment and Resignation-related Filings</li><li>Changes in Registered Office, Capital and Management</li><li>Corporate Law Compliance Assistance</li></ul></details><details class="svc-item"><summary><span class="num">06</span>Business Setup &amp; Structuring</summary><ul><li>Private Limited Company Incorporation</li><li>LLP Incorporation</li><li>Partnership Firm Formation</li><li>Proprietorship Setup Assistance</li><li>OPC Incorporation</li><li>Section 8 Company Incorporation</li><li>Business Structure Selection</li><li>PAN, TAN and GST Registration Assistance</li><li>Post-Incorporation Compliance Setup</li></ul></details><details class="svc-item"><summary><span class="num">07</span>International Taxation &amp; FEMA</summary><ul><li>NRI Taxation Advisory</li><li>Foreign Income and Asset Reporting</li><li>DTAA-related Tax Advisory</li><li>Form 15CA and 15CB Certification</li><li>FEMA Compliance Assistance</li><li>ODI and FDI-related Advisory</li><li>Repatriation of Funds Assistance</li><li>Cross-Border Transaction Advisory</li></ul></details><details class="svc-item"><summary><span class="num">08</span>Business &amp; Financial Advisory</summary><ul><li>Business Financial Planning</li><li>Cash Flow and Working Capital Advisory</li><li>Profitability and Cost Analysis</li><li>Budgeting and Forecasting</li><li>Financial MIS and Performance Review</li><li>Business Process Improvement</li><li>Internal Control System Advisory</li><li>Succession and Business Continuity Planning</li></ul></details><details class="svc-item"><summary><span class="num">09</span>Banking &amp; Finance Consultancy</summary><ul><li>Project Report Preparation</li><li>CMA Data Preparation</li><li>Working Capital Loan Assistance</li><li>Term Loan Documentation</li><li>Bank Loan Renewal and Enhancement</li><li>Credit Appraisal Support</li><li>Subsidy and Government Scheme Assistance</li><li>Financial Projections and Viability Reports</li></ul></details><details class="svc-item"><summary><span class="num">10</span>Registrations &amp; Regulatory Compliance</summary><ul><li>Udyam (MSME) Registration</li><li>Shops &amp; Establishments Registration</li><li>FSSAI Registration and Licensing</li><li>Professional Tax Registration</li><li>Import Export Code (IEC) Assistance</li><li>PAN and TAN-related Services</li><li>Digital Signature Certificate (DSC)</li><li>Labour Law-related Registrations</li><li>Other Business and Statutory Registrations</li></ul></details></div></div></section>
 
@@ -413,10 +433,10 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 <form class="form" action="mailto:aspatil.associates@gmail.com?subject=Enquiry%20for%20A%20S%20Patil%20%26%20Associates" method="post" enctype="text/plain">
 <label>Your Name<input name="Name" required></label><label>Contact<input name="Contact" required></label><label class="full">Email<input type="email" name="Email" required></label><label class="full">Message<textarea name="Message" rows="5" required></textarea></label><button class="btn btn-call" type="submit">Send</button></form>
 <div><div class="icon-row">
-<a class="icon-link mail" href="mailto:aspatil.associates@gmail.com" aria-label="Email">✉</a>
-<a class="icon-link wa" href="https://wa.me/917620466779?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" aria-label="WhatsApp">☎</a>
-<a class="icon-link in" href="https://www.linkedin.com/company/as-patil-associates/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-<a class="icon-link map" href="https://maps.app.goo.gl/eqJwee1fXPMd7AAGA" target="_blank" rel="noopener" aria-label="Google Maps">⌖</a>
+<a class="icon-link mail" href="mailto:aspatil.associates@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2.5 6.2v11.3A1.5 1.5 0 0 0 4 19h1.5V8.1L2.5 6.2Z"/><path fill="#34A853" d="M21.5 6.2v11.3A1.5 1.5 0 0 1 20 19h-1.5V8.1l3-1.9Z"/><path fill="#FBBC04" d="M18.5 5.4v2.7L12 12.9 5.5 8.1V5.4L12 10l6.5-4.6Z"/><path fill="#EA4335" d="M5.5 5.4 12 10l6.5-4.6A1.5 1.5 0 0 0 17.6 5H6.4a1.5 1.5 0 0 0-.9.4Z"/><path fill="#C5221F" d="M2.5 6.2 5.5 8.1V5.4a1.5 1.5 0 0 0-2.4-.9c-.4.3-.6.8-.6 1.7Z"/><path fill="#188038" d="M21.5 6.2l-3 1.9V5.4a1.5 1.5 0 0 1 2.4-.9c.4.3.6.8.6 1.7Z"/></svg></a>
+<a class="icon-link wa" href="https://wa.me/917620466779?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
+<a class="icon-link in" href="https://www.linkedin.com/company/as-patil-associates/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+<a class="icon-link map" href="https://maps.app.goo.gl/eqJwee1fXPMd7AAGA" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Z"/><path fill="#FBBC04" d="M12 22s7-7.8 7-13a7 7 0 0 0-2-4.9L12 22Z" opacity=".55"/><path fill="#34A853" d="M5 9c0 5.2 7 13 7 13L7.6 8.2A7 7 0 0 0 5 9Z" opacity=".45"/><circle cx="12" cy="9" r="3.2" fill="#fff"/><circle cx="12" cy="9" r="1.7" fill="#4285F4"/></svg></a>
 </div></div></div></div></section>
 </main>
 
@@ -523,6 +543,32 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+})();
+
+// Smooth services accordion expand/collapse
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.svc-item').forEach(function(item){
+    var summary=item.querySelector('summary'), body=item.querySelector('ul');
+    if(!summary||!body) return;
+    summary.addEventListener('click',function(e){
+      e.preventDefault();
+      if(item.dataset.animating) return;
+      item.dataset.animating='1';
+      if(item.open){
+        var h=body.offsetHeight;
+        body.style.overflow='hidden';
+        var a=body.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:320,easing:'cubic-bezier(.22,.61,.36,1)'});
+        a.onfinish=function(){item.open=false;body.style.overflow='';delete item.dataset.animating;};
+      }else{
+        item.open=true;
+        var h2=body.offsetHeight;
+        body.style.overflow='hidden';
+        var a2=body.animate([{height:'0px',opacity:0},{height:h2+'px',opacity:1}],{duration:360,easing:'cubic-bezier(.22,.61,.36,1)'});
+        a2.onfinish=function(){body.style.overflow='';delete item.dataset.animating;};
+      }
+    });
+  });
 })();
 </script>
 </body>
