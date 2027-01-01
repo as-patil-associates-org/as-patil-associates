@@ -2,71 +2,131 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Admin Portal — A S Patil &amp; Associates</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#FAF6F0;color:#173b37;margin:0;padding:24px;max-width:900px;margin-inline:auto}
+body{font-family:system-ui,sans-serif;background:#FAF6F0;color:#173b37;margin:0 auto;padding:24px;max-width:960px}
 h1{color:#0E4F4A}.card{background:#fff;border:1px solid #e5d9c8;border-radius:12px;padding:16px;margin:12px 0}
 input,button,textarea,select{padding:10px 14px;border-radius:8px;border:1px solid #c9b896;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0}
 button{background:#0E4F4A;color:#fff;cursor:pointer;width:auto}button.alt{background:#fff;color:#0E4F4A}
-.tag{background:#B87333;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px}small{color:#666}a{color:#96581F}
-.tabs button{margin-right:8px}.tabs button.active{background:#B87333}.err{color:#b00020}.hidden{display:none}
-label{font-weight:600;font-size:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #B87333;outline-offset:2px}
+.tag{background:#B87333;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px}small{color:#555}a{color:#96581F}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button.active{background:#B87333}.err{color:#b00020}.ok{color:#0E4F4A}.hidden{display:none}
+label{font-weight:600;font-size:14px;display:block;margin-top:8px}
+.stats{display:flex;flex-wrap:wrap;gap:12px}.stat{flex:1;min-width:140px;text-align:center}.stat b{font-size:28px;color:#0E4F4A;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row select,.row input{width:auto;flex:1;min-width:140px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #e5d9c8;padding:8px;text-align:left;vertical-align:top}
 </style></head>
 <body>
 <h1>Admin Portal</h1><p>A S Patil &amp; Associates</p>
 
 <div id="login" class="card">
   <h2>Login</h2>
-  <label>Email</label><input type="email" id="email" autocomplete="username" placeholder="Admin email">
-  <label>Password</label><input type="password" id="pw" autocomplete="current-password" placeholder="Admin password">
-  <button id="loginBtn">Send OTP</button>
-  <p class="err" id="loginErr"></p>
+  <label for="email">Email</label><input type="email" id="email" autocomplete="username" placeholder="Admin email">
+  <label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" placeholder="Admin password">
+  <button id="loginBtn" type="button">Send OTP</button>
+  <p class="err" id="loginErr" role="alert"></p>
 </div>
 
 <div id="otpBox" class="card hidden">
   <h2>Enter OTP</h2><p>A 6-digit OTP was sent to the admin email. Valid for 5 minutes.</p>
+  <label for="otp">OTP</label>
   <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" id="otp" placeholder="6-digit OTP">
-  <button id="verifyBtn">Verify &amp; Open Portal</button>
-  <p class="err" id="otpErr"></p>
+  <button id="verifyBtn" type="button">Verify &amp; Open Portal</button>
+  <button id="resendBtn" class="alt" type="button">Resend OTP</button>
+  <p class="err" id="otpErr" role="alert"></p>
 </div>
 
 <div id="portal" class="hidden">
-  <p>Session auto-logs out in <b id="countdown">30:00</b> <button class="alt" id="logoutBtn">Logout</button></p>
-  <div class="tabs">
-    <button data-tab="career" class="active">Career Submissions</button>
-    <button data-tab="enquiries">Enquiries</button>
-    <button data-tab="posts">Posts (Arthgyan)</button>
-  </div>
-  <div id="tab-career"></div>
-  <div id="tab-enquiries" class="hidden"></div>
-  <div id="tab-posts" class="hidden">
+  <p>Session auto-logs out in <b id="countdown">--:--</b>
+     <button class="alt" id="logoutBtn" type="button">Logout</button></p>
+  <nav class="tabs" aria-label="Admin sections">
+    <button type="button" data-tab="overview" class="active">Overview</button>
+    <button type="button" data-tab="career">Career</button>
+    <button type="button" data-tab="enquiries">Enquiries</button>
+    <button type="button" data-tab="posts">Posts (Arthgyan)</button>
+    <button type="button" data-tab="activity">Activity Logs</button>
+    <button type="button" data-tab="settings">Settings</button>
+  </nav>
+  <p class="err" id="portalErr" role="alert"></p>
+
+  <section id="tab-overview" aria-label="Overview">
+    <div class="stats">
+      <div class="card stat"><b id="statCareer">–</b>Career applications</div>
+      <div class="card stat"><b id="statEnq">–</b>Enquiries</div>
+      <div class="card stat"><b id="statNew">–</b>New / unresolved</div>
+      <div class="card stat"><b id="statPosts">–</b>Published posts</div>
+    </div>
+    <div class="card"><h2>Exports</h2>
+      <button id="csvBtn" type="button">Download enquiries CSV</button>
+      <button id="backupBtn" class="alt" type="button">Download full backup (JSON)</button>
+      <p><small>Backup contains personal data and resumes — store it securely, never share publicly.</small></p>
+    </div>
+  </section>
+
+  <section id="tab-career" class="hidden" aria-label="Career">
+    <label for="careerSearch">Search name, email or role</label>
+    <input id="careerSearch" type="search" placeholder="Search…">
+    <div id="careerList"></div>
+  </section>
+
+  <section id="tab-enquiries" class="hidden" aria-label="Enquiries">
+    <label for="enqSearch">Search name, email or message</label>
+    <input id="enqSearch" type="search" placeholder="Search…">
+    <div id="enqList"></div>
+  </section>
+
+  <section id="tab-posts" class="hidden" aria-label="Posts">
     <div class="card">
       <h2 id="postFormTitle">New Post</h2>
       <input type="hidden" id="postId">
-      <label>Title *</label><input id="postTitle" maxlength="200">
-      <label>Subject / Topic</label><input id="postTopic" maxlength="120" placeholder="e.g. GST, Income Tax, Audit">
-      <label>Content *</label><textarea id="postContent" rows="10"></textarea>
-      <label>Attachment link (optional)</label><input id="postAttachment" placeholder="https://...">
-      <label>Source links (one per line: Label | https://...)</label><textarea id="postSources" rows="3"></textarea>
-      <label>Internal links (one per line: Label | /#services)</label><textarea id="postInternal" rows="3"></textarea>
-      <label>Status</label>
+      <label for="postTitle">Title *</label><input id="postTitle" maxlength="200">
+      <label for="postSlug">URL slug</label><input id="postSlug" maxlength="80" placeholder="auto from title if empty">
+      <label for="postTopic">Subject / Topic</label><input id="postTopic" maxlength="120" placeholder="e.g. GST, Income Tax, Audit">
+      <label for="postAuthor">Author</label><input id="postAuthor" maxlength="120">
+      <label for="postContent">Content *</label><textarea id="postContent" rows="10"></textarea>
+      <label for="postSeoTitle">SEO title</label><input id="postSeoTitle" maxlength="200">
+      <label for="postSeoDesc">SEO description</label><textarea id="postSeoDesc" rows="2" maxlength="320"></textarea>
+      <label for="postAttachment">Attachment link (optional)</label><input id="postAttachment" placeholder="https://...">
+      <label for="postSources">Source links (one per line: Label | https://...)</label><textarea id="postSources" rows="3"></textarea>
+      <label for="postInternal">Internal links (one per line: Label | /#services)</label><textarea id="postInternal" rows="3"></textarea>
+      <label for="postStatus">Status</label>
       <select id="postStatus"><option value="published">Published</option><option value="draft">Draft</option></select>
-      <button id="savePostBtn">Save Post</button>
-      <button class="alt hidden" id="cancelEditBtn">Cancel Edit</button>
-      <p class="err" id="postErr"></p>
+      <button id="savePostBtn" type="button">Save Post</button>
+      <button id="previewBtn" class="alt" type="button">Preview</button>
+      <button class="alt hidden" id="cancelEditBtn" type="button">Cancel Edit</button>
+      <p class="err" id="postErr" role="alert"></p>
+      <div id="postPreview" class="hidden"></div>
     </div>
     <div id="postList"></div>
-  </div>
+  </section>
+
+  <section id="tab-activity" class="hidden" aria-label="Activity logs">
+    <div class="card"><h2>Activity Logs</h2>
+      <p><small>Server-generated, read-only. Times shown in IST. Passwords/OTPs are never logged.</small></p>
+      <div id="activityList"><p>Loading…</p></div>
+    </div>
+  </section>
+
+  <section id="tab-settings" class="hidden" aria-label="Settings">
+    <div class="card"><h2>Session &amp; Security</h2>
+      <p id="sessionInfo">–</p>
+      <button id="logoutAllBtn" type="button">Logout from all devices</button>
+      <p><small>Immediately revokes every admin session, including this one. Use after a password change or if a device is lost. To change the password, update ADMIN_PASSWORD in Vercel, then use this button.</small></p>
+      <p class="err" id="settingsErr" role="alert"></p>
+    </div>
+  </section>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let items=[],posts=[],timer=null,secondsLeft=1800;
-
+let items=[],posts=[],timer=null,expiresAt=0,sessionInfo=null;
+const CAREER=['new','under-review','shortlisted','rejected','selected'];
+const ENQUIRY=['new','in-progress','resolved','archived'];
+const ist=iso=>iso?new Date(iso).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
 async function api(url,opts={}){
   const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opts});
   const d=await r.json().catch(()=>({}));
-  if(r.status===401&&url!=='/api/auth'){showLogin('Session expired. Please log in again.');}
-  if(!r.ok)throw new Error(d.error||'Failed');
+  if(r.status===401&&url!=='/api/auth')showLogin('Session expired. Please log in again.');
+  if(!r.ok)throw new Error(d.error||'Request failed. Please retry.');
   return d;
 }
 function showLogin(msg){
@@ -75,97 +135,198 @@ function showLogin(msg){
   $('login').classList.remove('hidden');$('loginErr').textContent=msg||'';
 }
 function startCountdown(){
-  secondsLeft=1800;clearInterval(timer);
-  timer=setInterval(async()=>{
-    secondsLeft--;
-    const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');
-    $('countdown').textContent=m+':'+s;
-    if(secondsLeft<=0){clearInterval(timer);
+  clearInterval(timer);
+  const tick=async()=>{
+    const left=Math.max(0,Math.round((expiresAt-Date.now())/1000));
+    $('countdown').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    if(left<=0){clearInterval(timer);
       try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})});}catch(e){}
       showLogin('Auto logged out after 30 minutes.');}
-  },1000);
+  };
+  tick();timer=setInterval(tick,1000);
 }
-$('loginBtn').onclick=async()=>{
+async function sendOtp(){
+  await api('/api/auth',{method:'POST',body:JSON.stringify({action:'login',email:$('email').value,password:$('pw').value})});
+}
+$('loginBtn').addEventListener('click',async()=>{
   $('loginErr').textContent='Sending OTP…';
-  try{
-    await api('/api/auth',{method:'POST',body:JSON.stringify({action:'login',email:$('email').value,password:$('pw').value})});
-    $('pw').value='';$('login').classList.add('hidden');$('otpBox').classList.remove('hidden');$('otpErr').textContent='';
-  }catch(e){$('loginErr').textContent=e.message;}
-};
-$('verifyBtn').onclick=async()=>{
+  try{await sendOtp();$('login').classList.add('hidden');$('otpBox').classList.remove('hidden');$('otpErr').textContent='';}
+  catch(e){$('loginErr').textContent=e.message;}
+});
+$('resendBtn').addEventListener('click',async()=>{
+  $('otpErr').textContent='Resending…';
+  try{await sendOtp();$('otpErr').textContent='New OTP sent.';}
+  catch(e){$('otpErr').textContent=e.message;}
+});
+$('verifyBtn').addEventListener('click',async()=>{
   $('otpErr').textContent='Verifying…';
   try{
-    await api('/api/auth',{method:'POST',body:JSON.stringify({action:'verify',otp:$('otp').value})});
-    $('otp').value='';openPortal();
+    const d=await api('/api/auth',{method:'POST',body:JSON.stringify({action:'verify',otp:$('otp').value})});
+    $('otp').value='';$('pw').value='';expiresAt=d.expiresAt||Date.now()+1800000;openPortal();
   }catch(e){$('otpErr').textContent=e.message;}
-};
-$('logoutBtn').onclick=async()=>{
+});
+$('logoutBtn').addEventListener('click',async()=>{
   try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})});}catch(e){}
   showLogin('');
-};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+});
+$('logoutAllBtn').addEventListener('click',async()=>{
+  if(!confirm('Logout from all devices? This session will also end.'))return;
+  try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout-all'})});showLogin('Logged out from all devices.');}
+  catch(e){$('settingsErr').textContent=e.message;}
+});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
-  ['career','enquiries','posts'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
-});
-function submissionCard(i){
-  const resume=i.resumeBase64?`<p><a download="${esc(i.resumeName||'resume')}" href="data:${esc(i.resumeType||'application/octet-stream')};base64,${i.resumeBase64}">Download resume (${esc(i.resumeName)})</a></p>`:'';
-  return `<div class="card"><span class="tag">${esc(i.type)}</span> <b>${esc(i.name)}</b> ${i.role?'— '+esc(i.role):''}<br><small>${esc(i.submittedAt)}</small><p>Contact: ${esc(i.contact)}<br>Email: <a href="mailto:${esc(i.email)}">${esc(i.email)}</a></p>${i.message?'<p>'+esc(i.message)+'</p>':''}${resume}</div>`;
+  ['overview','career','enquiries','posts','activity','settings'].forEach(t=>
+    $('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  if(b.dataset.tab==='activity')loadActivity();
+}));
+function recordCard(i){
+  const card=el('div',null,'card');
+  const head=el('p');const tag=el('span',i.type,'tag');head.append(tag,document.createTextNode(' '));
+  head.append(el('b',i.name+(i.role?' — '+i.role:'')));card.append(head);
+  card.append(el('small',ist(i.submittedAt)+' IST'));
+  const contact=el('p');contact.append(document.createTextNode('Contact: '+i.contact));
+  contact.append(el('br'));contact.append(document.createTextNode('Email: '));
+  const mail=el('a',i.email);mail.href='mailto:'+i.email;contact.append(mail);card.append(contact);
+  if(i.message)card.append(el('p',i.message));
+  if(i.hasResume){
+    const p=el('p');const a=el('a','Download resume ('+(i.resumeName||'file')+')');
+    a.href='/api/admin?download='+encodeURIComponent(i.id);p.append(a);card.append(p);
+  }
+  const row=el('div',null,'row');
+  const sel=el('select');sel.setAttribute('aria-label','Status for '+i.name);
+  (i.type==='career'?CAREER:ENQUIRY).forEach(s=>{
+    const o=el('option',s.replace(/-/g,' '));o.value=s;if(s===(i.status||'new'))o.selected=true;sel.append(o);
+  });
+  const notes=el('input');notes.placeholder='Internal notes';notes.value=i.notes||'';
+  notes.setAttribute('aria-label','Internal notes for '+i.name);
+  const save=el('button','Save');save.type='button';
+  const msg=el('span',null,'ok');
+  save.addEventListener('click',async()=>{
+    msg.textContent='Saving…';
+    try{
+      const d=await api('/api/admin',{method:'PATCH',
+        body:JSON.stringify({id:i.id,type:i.type,status:sel.value,notes:notes.value})});
+      Object.assign(i,d.item);msg.textContent='Saved.';renderOverview();
+    }catch(e){msg.textContent=e.message;}
+  });
+  row.append(sel,notes,save,msg);card.append(row);
+  return card;
 }
-function renderSubmissions(){
-  const career=items.filter(i=>i.type==='career'),enq=items.filter(i=>i.type!=='career');
-  $('tab-career').innerHTML=career.length?career.map(submissionCard).join(''):'<p>No career submissions yet.</p>';
-  $('tab-enquiries').innerHTML=enq.length?enq.map(submissionCard).join(''):'<p>No enquiries yet.</p>';
+function renderRecords(){
+  const q1=$('careerSearch').value.toLowerCase(),q2=$('enqSearch').value.toLowerCase();
+  const match=(i,q)=>!q||[i.name,i.email,i.role,i.message].join(' ').toLowerCase().includes(q);
+  const career=items.filter(i=>i.type==='career'&&match(i,q1));
+  const enq=items.filter(i=>i.type!=='career'&&match(i,q2));
+  $('careerList').replaceChildren(...(career.length?career.map(recordCard):[el('p','No career submissions found.')]));
+  $('enqList').replaceChildren(...(enq.length?enq.map(recordCard):[el('p','No enquiries found.')]));
+}
+$('careerSearch').addEventListener('input',renderRecords);
+$('enqSearch').addEventListener('input',renderRecords);
+function renderOverview(){
+  $('statCareer').textContent=items.filter(i=>i.type==='career').length;
+  $('statEnq').textContent=items.filter(i=>i.type!=='career').length;
+  $('statNew').textContent=items.filter(i=>['new','in-progress','under-review'].includes(i.status||'new')).length;
+  $('statPosts').textContent=posts.filter(p=>p.status==='published').length;
 }
 const linksToText=arr=>(arr||[]).map(l=>(l.label?l.label+' | ':'')+l.url).join('\n');
 const textToLinks=t=>t.split('\n').map(line=>{const p=line.split('|');
   return p.length>1?{label:p[0].trim(),url:p.slice(1).join('|').trim()}:{label:'',url:line.trim()};}).filter(l=>l.url);
 function renderPosts(){
-  $('postList').innerHTML=posts.length?posts.map(p=>`<div class="card">
-    <span class="tag">${esc(p.status)}</span> <b>${esc(p.title)}</b><br>
-    <small>${esc(p.topic)} · ${esc(p.updatedAt)}</small>
-    <p>${esc(p.content.slice(0,200))}${p.content.length>200?'…':''}</p>
-    <button onclick="editPost('${esc(p.id)}')">Edit</button>
-    <button class="alt" onclick="deletePost('${esc(p.id)}')">Delete</button></div>`).join('')
-    :'<p>No posts yet.</p>';
+  if(!posts.length){$('postList').replaceChildren(el('p','No posts yet.'));return;}
+  $('postList').replaceChildren(...posts.map(p=>{
+    const card=el('div',null,'card');
+    const head=el('p');head.append(el('span',p.status,'tag'),document.createTextNode(' '),el('b',p.title));
+    card.append(head,el('small',(p.topic||'')+' · /#arthgyan-'+(p.slug||'')+' · '+ist(p.updatedAt)+' IST'));
+    card.append(el('p',p.content.slice(0,200)+(p.content.length>200?'…':'')));
+    const edit=el('button','Edit');edit.type='button';
+    edit.addEventListener('click',()=>editPost(p.id));
+    const del=el('button','Delete','alt');del.type='button';
+    del.addEventListener('click',async()=>{
+      if(!confirm('Delete this post?'))return;
+      try{await api('/api/posts',{method:'DELETE',body:JSON.stringify({id:p.id})});loadPosts();}
+      catch(e){$('postErr').textContent=e.message;}
+    });
+    card.append(edit,document.createTextNode(' '),del);
+    return card;
+  }));
 }
-window.editPost=id=>{
+function editPost(id){
   const p=posts.find(x=>x.id===id);if(!p)return;
-  $('postId').value=p.id;$('postTitle').value=p.title;$('postTopic').value=p.topic||'';
-  $('postContent').value=p.content;$('postAttachment').value=p.attachmentUrl||'';
+  $('postId').value=p.id;$('postTitle').value=p.title;$('postSlug').value=p.slug||'';
+  $('postTopic').value=p.topic||'';$('postAuthor').value=p.author||'';
+  $('postContent').value=p.content;$('postSeoTitle').value=p.seoTitle||'';
+  $('postSeoDesc').value=p.seoDescription||'';$('postAttachment').value=p.attachmentUrl||'';
   $('postSources').value=linksToText(p.sourceLinks);$('postInternal').value=linksToText(p.internalLinks);
   $('postStatus').value=p.status;$('postFormTitle').textContent='Edit Post';
   $('cancelEditBtn').classList.remove('hidden');window.scrollTo(0,0);
-};
-window.deletePost=async id=>{
-  if(!confirm('Delete this post?'))return;
-  try{await api('/api/posts',{method:'DELETE',body:JSON.stringify({id})});loadPosts();}
-  catch(e){$('postErr').textContent=e.message;}
-};
-function resetPostForm(){
-  ['postId','postTitle','postTopic','postContent','postAttachment','postSources','postInternal'].forEach(i=>$(i).value='');
-  $('postStatus').value='published';$('postFormTitle').textContent='New Post';
-  $('cancelEditBtn').classList.add('hidden');
 }
-$('cancelEditBtn').onclick=resetPostForm;
-$('savePostBtn').onclick=async()=>{
+function resetPostForm(){
+  ['postId','postTitle','postSlug','postTopic','postAuthor','postContent','postSeoTitle',
+   'postSeoDesc','postAttachment','postSources','postInternal'].forEach(i=>$(i).value='');
+  $('postStatus').value='published';$('postFormTitle').textContent='New Post';
+  $('cancelEditBtn').classList.add('hidden');$('postPreview').classList.add('hidden');
+}
+$('cancelEditBtn').addEventListener('click',resetPostForm);
+$('previewBtn').addEventListener('click',()=>{
+  const box=$('postPreview');box.classList.remove('hidden');box.replaceChildren();
+  const card=el('article',null,'card');
+  card.append(el('small',($('postTopic').value||'')+' · '+($('postAuthor').value||'')));
+  card.append(el('h3',$('postTitle').value||'(no title)'));
+  const body=el('p',$('postContent').value);body.style.whiteSpace='pre-wrap';card.append(body);
+  box.append(el('h3','Preview (not saved)'),card);
+});
+$('savePostBtn').addEventListener('click',async()=>{
   $('postErr').textContent='Saving…';
-  const body={id:$('postId').value,title:$('postTitle').value,topic:$('postTopic').value,
-    content:$('postContent').value,attachmentUrl:$('postAttachment').value,
-    sourceLinks:textToLinks($('postSources').value),internalLinks:textToLinks($('postInternal').value),
-    status:$('postStatus').value};
+  const body={id:$('postId').value,title:$('postTitle').value,slug:$('postSlug').value,
+    topic:$('postTopic').value,author:$('postAuthor').value,content:$('postContent').value,
+    seoTitle:$('postSeoTitle').value,seoDescription:$('postSeoDesc').value,
+    attachmentUrl:$('postAttachment').value,sourceLinks:textToLinks($('postSources').value),
+    internalLinks:textToLinks($('postInternal').value),status:$('postStatus').value};
   try{
     await api('/api/posts',{method:body.id?'PUT':'POST',body:JSON.stringify(body)});
     $('postErr').textContent='Saved.';resetPostForm();loadPosts();
   }catch(e){$('postErr').textContent=e.message;}
-};
-async function loadPosts(){try{posts=(await api('/api/posts?all=1')).posts;renderPosts();}catch(e){}}
+});
+async function loadPosts(){
+  try{posts=(await api('/api/posts?all=1')).posts;renderPosts();renderOverview();}
+  catch(e){$('postList').replaceChildren(el('p','Could not load posts: '+e.message,'err'));}
+}
+async function loadActivity(){
+  const box=$('activityList');box.replaceChildren(el('p','Loading…'));
+  try{
+    const logs=(await api('/api/admin?activity=1')).logs;
+    if(!logs.length){box.replaceChildren(el('p','No activity yet.'));return;}
+    const table=el('table');
+    const hr=el('tr');['Time (IST)','Action','Details'].forEach(h=>hr.append(el('th',h)));table.append(hr);
+    logs.forEach(l=>{
+      const tr=el('tr');
+      const details=Object.entries(l).filter(([k])=>!['id','action','actor','at'].includes(k))
+        .map(([k,v])=>k+': '+(Array.isArray(v)?v.join(', '):v)).join(' · ');
+      tr.append(el('td',ist(l.at)),el('td',l.action),el('td',details));
+      table.append(tr);
+    });
+    box.replaceChildren(table);
+  }catch(e){box.replaceChildren(el('p','Could not load activity: '+e.message,'err'));}
+}
+$('csvBtn').addEventListener('click',()=>{window.location.href='/api/admin?export=csv';});
+$('backupBtn').addEventListener('click',()=>{window.location.href='/api/admin?export=backup';});
 async function openPortal(){
   $('login').classList.add('hidden');$('otpBox').classList.add('hidden');
-  $('portal').classList.remove('hidden');startCountdown();
-  try{items=(await api('/api/admin')).items;renderSubmissions();}catch(e){}
-  loadPosts();
+  $('portal').classList.remove('hidden');$('portalErr').textContent='';
+  try{
+    const me=await api('/api/auth',{method:'POST',body:JSON.stringify({action:'me'})});
+    if(me.ok){expiresAt=me.expiresAt;sessionInfo=me;
+      $('sessionInfo').textContent='Signed in as '+me.email+'. Session expires '+ist(new Date(me.expiresAt).toISOString())+' IST (server-enforced, 30 minutes).';}
+  }catch(e){}
+  startCountdown();
+  try{items=(await api('/api/admin')).items;renderRecords();}
+  catch(e){$('portalErr').textContent='Could not load submissions: '+e.message+' Reload to retry.';}
+  renderOverview();loadPosts();
 }
-(async()=>{try{const d=await api('/api/auth',{method:'POST',body:JSON.stringify({action:'me'})});
-  if(d.ok)openPortal();}catch(e){}})();
+(async()=>{try{
+  const d=await api('/api/auth',{method:'POST',body:JSON.stringify({action:'me'})});
+  if(d.ok){expiresAt=d.expiresAt;openPortal();}
+}catch(e){}})();
 </script></body></html>

@@ -43,13 +43,11 @@ The Career section lists three roles:
 
 Each role has an **“Apply Here!”** application form with: Name, Contact Details, Email, Role and Resume Upload, and a Submit button.
 
-Applications are sent directly to the firm's email address, **aspatil.associates@gmail.com** — no Google Form or third-party form service is used. The form does not submit to a server: on Submit, JavaScript composes a pre-filled email (subject `Career Application - <Role> - A S Patil & Associates`, body containing the applicant's name, contact, email and role) and opens it in the visitor's own email app via a `mailto:` link. Because nothing is posted through an insecure form action, the browser does not show the “information you're about to submit is not secure” warning.
-
-Note: a `mailto:` link cannot attach files automatically. If the applicant selects a resume on the page, its file name is included in the email body, and the page asks the applicant to attach the resume in the email before sending.
+Applications submit on the same page (no redirect, no email app, no Google Form): the form posts to `/api/submit`, which validates the fields and the resume (PDF/DOC/DOCX, extension + MIME + magic-byte checks, max 3 MB) and stores the application in private Vercel Blob storage on the firm's Vercel account. The firm reads applications in the OTP-protected admin portal (`/admin.html`), where resumes download through an authenticated, audited endpoint.
 
 ## Contact
 
-The Contact section has a **“Get in Touch With Us!”** form — Your Name, Contact, Email, Message and a Send button — which works the same way as the Career form: JavaScript composes a pre-filled email (subject `Enquiry for A S Patil & Associates`) to **aspatil.associates@gmail.com** and opens it in the visitor's email app, with no insecure-submission warning and no third-party endpoint.
+The Contact section has a **“Get in Touch With Us!”** form — Your Name, Contact, Email, Message and a Send button — which submits on the same page to `/api/submit` and is stored privately for the admin portal, the same way as the Career form. (Only the Email icon button beside the form is a `mailto:` redirect.)
 
 Beside the form are four large, clearly visible **icon-only** buttons using the official brand logos, in this order. Each button is a direct redirect; no phone number or link text is shown:
 
@@ -174,3 +172,11 @@ the Resend account owner's email — so the Resend account must be created
 with the same CA email as `ADMIN_EMAIL`. Until `RESEND_API_KEY` is set,
 login shows a clear "OTP email is not configured yet" message; there is
 no password-only bypass.
+
+
+## Engineering docs
+
+- [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) ·
+  [Admin manual](docs/ADMIN_MANUAL.md) · [Backup & recovery](docs/BACKUP_RECOVERY.md) ·
+  [Test report](docs/TEST_REPORT.md)
+- Tests: `node tests/run.mjs`

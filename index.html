@@ -610,6 +610,8 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 .svc-item[open] summary::after{background-color:var(--teal);background-image:linear-gradient(#FFFFFF,#FFFFFF);background-size:18px 2px;background-position:center center}
 .svc-item summary:hover::after,.svc-item[open] summary:hover::after{transform:translateY(-50%) scale(1.06)}
 @media(max-width:620px){.svc-item summary::after{width:40px;height:40px;background-size:18px 2px,2px 18px}.svc-item[open] summary::after{background-size:18px 2px}}
+:focus-visible{outline:3px solid var(--copper,#B87333);outline-offset:2px}
+.privacy p{max-width:760px}
 </style>
 </head>
 <body>
@@ -676,6 +678,12 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 <a class="icon-link in" href="https://www.linkedin.com/company/as-patil-associates/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
 <a class="icon-link map" href="https://maps.app.goo.gl/eqJwee1fXPMd7AAGA" target="_blank" rel="noopener" aria-label="Google Maps" title="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Z"/><path fill="#FBBC04" d="M12 22s7-7.8 7-13a7 7 0 0 0-2-4.9L12 22Z" opacity=".55"/><path fill="#34A853" d="M5 9c0 5.2 7 13 7 13L7.6 8.2A7 7 0 0 0 5 9Z" opacity=".45"/><circle cx="12" cy="9" r="3.2" fill="#fff"/><circle cx="12" cy="9" r="1.7" fill="#4285F4"/></svg></a>
 </div></div></div></div></section>
+<section class="privacy" id="privacy" aria-labelledby="privacy-heading"><div class="wrap"><div class="sec-head"><p class="eyebrow">Privacy</p><h2 id="privacy-heading">Privacy Policy</h2><div class="rule"></div></div>
+<p>When you use the Career or Contact form on this website, we collect the name, contact number, email address, and — for career applications — the role and resume you provide. This information is used only to respond to your enquiry or consider your application.</p>
+<p>Form submissions are stored in access-controlled private storage and are visible only to the firm through its password- and OTP-protected admin portal. We do not sell personal information. Resume files are downloadable only by the authorised administrator.</p>
+<p>Records are kept only as long as needed for the enquiry or recruitment purpose. To ask for access to, correction of, or deletion of your information, email <a href="mailto:aspatil.associates@gmail.com">aspatil.associates@gmail.com</a>.</p>
+<p>This notice describes this website's forms only. It is not legal advice, and the firm should review it against applicable law, including India's Digital Personal Data Protection Act, 2023, as rules come into force.</p>
+</div></section>
 </main>
 
 <footer>
@@ -684,7 +692,7 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
       <a class="foot-logo" href="#about" aria-label="A S Patil and Associates — back to top">
         <img src="/ca-india-logo.jpg" alt="CA India logo" style="background:#fff" width="800" height="800" loading="lazy">
       </a>
-      <nav aria-label="Footer"><a href="#about">About</a><a href="#founder">Founder</a><a href="#services">Areas of Service</a><a href="#arthgyan">Arthgyan</a><a href="#career">Career</a><a href="#contact">Contact Us</a></nav>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#founder">Founder</a><a href="#services">Areas of Service</a><a href="#arthgyan">Arthgyan</a><a href="#career">Career</a><a href="#contact">Contact Us</a><a href="#privacy">Privacy Policy</a></nav>
       <div class="foot-about"><b>A S PATIL &amp; ASSOCIATES</b><p>Chartered Accountants<br>Hadapsar, Pune – 412308<br>Contact: 7620466779<br>Email: aspatil.associates@gmail.com</p></div>
     </div>
     <div class="foot-base">
@@ -855,7 +863,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if(!d.posts||!d.posts.length) return; // keep Coming Soon
     box.innerHTML=d.posts.map(function(p){
       var date=p.createdAt?new Date(p.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-      return '<article class="post-card"><p class="post-meta">'+esc(p.topic)+(p.topic&&date?' · ':'')+esc(date)+'</p>'
+      return '<article class="post-card" id="arthgyan-'+esc(p.slug||p.id)+'"><p class="post-meta">'+esc(p.topic)+(p.topic&&date?' · ':'')+esc(date)+(p.author?' · '+esc(p.author):'')+'</p>'
         +'<h3>'+esc(p.title)+'</h3><div class="post-body">'+esc(p.content)+'</div>'
         +(p.attachmentUrl?'<p><a href="'+esc(p.attachmentUrl)+'" target="_blank" rel="noopener noreferrer">Attachment</a></p>':'')
         +links(p.sourceLinks,'Sources')+links(p.internalLinks,'Related')
