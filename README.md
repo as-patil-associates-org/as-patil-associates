@@ -130,3 +130,22 @@ Built by **PranavX Labs**.
 - `llms.txt` (mirrored as `ai.txt`) is a plain-text summary for AI assistants/LLMs: firm details, all 10 areas of service, founder, career roles, contact details and citation/ICAI notes. Keep it in sync with the website.
 - `index.html` carries schema.org JSON-LD (AccountingService/LocalBusiness, founder Person, WebSite, WebPage, Arthgyan Blog, services ItemList), canonical URL, Open Graph and Twitter meta, and index/follow robots meta for Googlebot and Bingbot.
 - Future Arthgyan articles: publish each article as its own crawlable HTML page (for example `/arthgyan/<slug>.html`) with a unique title, meta description, canonical URL, Article/BlogPosting JSON-LD (headline, author CA Ajinkya Sampatrao Patil, datePublished, publisher), semantic headings (one h1, then h2/h3), and internal links to the relevant service section. Add every new article URL to `sitemap.xml` and link it from the Arthgyan section and `llms.txt` so Google and AI bots can discover and cite it. Keep articles factual and ICAI-compliant: no fees, testimonials, client names, superlatives or solicitation.
+
+## Forms & Admin Panel (same-page submit)
+
+Career and Contact forms submit on the same page to `/api/submit`
+(Vercel serverless function) — no email/Outlook redirect, no Google Form.
+Submissions (including resume, max 3 MB) are stored privately in
+**Vercel Blob** (free on Hobby plan) and viewed in the password-protected
+admin panel at `/admin.html`.
+
+### One-time setup in Vercel (free, no new account)
+1. Vercel project → **Storage** → Create **Blob** store → Connect to this
+   project. This auto-adds `BLOB_READ_WRITE_TOKEN`.
+2. Vercel project → **Settings → Environment Variables** → add
+   `ADMIN_PASSWORD` with a strong password (admin panel login).
+3. Redeploy. Forms then work same-page; open `/admin.html`, enter the
+   password, view applications/enquiries and download resumes.
+
+Until step 1–2 are done, the form shows a clear "not connected yet"
+message with the firm email as fallback — it never redirects to a mail app.

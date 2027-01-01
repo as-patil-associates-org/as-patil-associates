@@ -681,12 +681,12 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 <form class="form" id="career-form">
 <label>Name<input name="Name" required></label><label>Contact Details<input name="Contact" required></label><label>Email<input type="email" name="Email" required></label>
 <label>Role<select name="Role" required><option>Articled Assistant</option><option>Direct Tax Assistant</option><option>IDT Tax Assistant</option></select></label>
-<label class="full">Resume Upload<input type="file" name="Resume"></label><p class="full" style="margin:0;color:var(--muted)">Apply opens your email app with your details filled in. Please attach your resume in the email before sending — a file selected here cannot be attached automatically.</p>
+<label class="full">Resume Upload (PDF/DOC, max 3 MB)<input type="file" name="Resume" accept=".pdf,.doc,.docx"></label><p class="full form-status" role="status" style="margin:0;color:var(--muted)"></p>
 <button class="btn btn-call full" type="submit">Apply Here</button></form></div></section>
 
 <section id="contact" aria-labelledby="contact-heading"><div class="wrap"><div class="sec-head"><p class="eyebrow">Get in Touch With Us</p><h2 id="contact-heading">Contact Us</h2><div class="rule"></div></div><div class="contact-wrap">
 <form class="form" id="contact-form">
-<label>Your Name<input name="Name" required></label><label>Contact<input name="Contact" required></label><label class="full">Email<input type="email" name="Email" required></label><label class="full">Message<textarea name="Message" rows="5" required></textarea></label><button class="btn btn-call" type="submit">Send</button></form>
+<label>Your Name<input name="Name" required></label><label>Contact<input name="Contact" required></label><label class="full">Email<input type="email" name="Email" required></label><label class="full">Message<textarea name="Message" rows="5" required></textarea></label><p class="full form-status" role="status" style="margin:0;color:var(--muted)"></p><button class="btn btn-call" type="submit">Send</button></form>
 <div><div class="icon-row">
 <a class="icon-link mail" href="mailto:aspatil.associates@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2.5 6.2v11.3A1.5 1.5 0 0 0 4 19h1.5V8.1L2.5 6.2Z"/><path fill="#34A853" d="M21.5 6.2v11.3A1.5 1.5 0 0 1 20 19h-1.5V8.1l3-1.9Z"/><path fill="#FBBC04" d="M18.5 5.4v2.7L12 12.9 5.5 8.1V5.4L12 10l6.5-4.6Z"/><path fill="#EA4335" d="M5.5 5.4 12 10l6.5-4.6A1.5 1.5 0 0 0 17.6 5H6.4a1.5 1.5 0 0 0-.9.4Z"/><path fill="#C5221F" d="M2.5 6.2 5.5 8.1V5.4a1.5 1.5 0 0 0-2.4-.9c-.4.3-.6.8-.6 1.7Z"/><path fill="#188038" d="M21.5 6.2l-3 1.9V5.4a1.5 1.5 0 0 1 2.4-.9c.4.3.6.8.6 1.7Z"/></svg></a>
 <a class="icon-link wa" href="https://wa.me/917620466779?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
@@ -830,50 +830,35 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 })();
 
-// Career / Contact: compose an email in the visitor's mail app via a mailto
-// link built in JS. The form itself is never submitted (no form action), so
-// browsers do not show the "information you're about to submit is not
-// secure" warning that a mailto form action triggers.
+// Career / Contact: submit on the same page to /api/submit (Vercel
+// serverless + Blob storage). No email app, no redirect. Submissions are
+// viewed in the password-protected admin panel at /admin.html
 (function(){
-  var TO='aspatil.associates@gmail.com';
   function field(form,name){var el=form.elements[name];return el?String(el.value||'').trim():'';}
-  function compose(subject,lines){
-    window.location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  function status(form,msg,ok){var el=form.querySelector('.form-status');if(el){el.textContent=msg;el.style.color=ok?'#0E4F4A':'#b00020';}}
+  function readFile(file){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(String(r.result).split(',')[1]||'');};r.onerror=reject;r.readAsDataURL(file);});}
+  async function send(form,payload,successMsg){
+    var btn=form.querySelector('button[type=submit]');btn.disabled=true;status(form,'Submitting…',true);
+    try{
+      var r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      var d=await r.json().catch(function(){return{};});
+      if(!r.ok) throw new Error(d.error||'Could not submit. Please try again.');
+      form.reset();status(form,successMsg,true);
+    }catch(err){status(form,err.message,false);}
+    btn.disabled=false;
   }
   var career=document.getElementById('career-form');
-  if(career){
-    career.addEventListener('submit',function(e){
-      e.preventDefault();
-      if(!career.reportValidity()) return;
-      var role=field(career,'Role');
-      var resume=career.elements['Resume'];
-      var resumeName=(resume&&resume.files&&resume.files[0])?resume.files[0].name:'';
-      compose('Career Application - '+role+' - A S Patil & Associates',[
-        'Name: '+field(career,'Name'),
-        'Contact Details: '+field(career,'Contact'),
-        'Email: '+field(career,'Email'),
-        'Role: '+role,
-        resumeName?('Resume file: '+resumeName+' (please attach this file to this email before sending)'):'Resume: please attach your resume to this email before sending.',
-        '',
-        'Please attach your resume to this email before sending.'
-      ]);
-    });
-  }
+  if(career){career.addEventListener('submit',async function(e){
+    e.preventDefault();if(!career.reportValidity())return;
+    var resume=career.elements['Resume'],file=resume&&resume.files&&resume.files[0];
+    if(file&&file.size>3*1024*1024){status(career,'Resume is too large. Please upload a file under 3 MB.',false);return;}
+    await send(career,{type:'career',name:field(career,'Name'),contact:field(career,'Contact'),email:field(career,'Email'),role:field(career,'Role'),resumeName:file?file.name:'',resumeType:file?file.type:'',resumeBase64:file?await readFile(file):''},'Application submitted successfully. Thank you.');
+  });}
   var contact=document.getElementById('contact-form');
-  if(contact){
-    contact.addEventListener('submit',function(e){
-      e.preventDefault();
-      if(!contact.reportValidity()) return;
-      compose('Enquiry for A S Patil & Associates',[
-        'Your Name: '+field(contact,'Name'),
-        'Contact: '+field(contact,'Contact'),
-        'Email: '+field(contact,'Email'),
-        '',
-        'Message:',
-        field(contact,'Message')
-      ]);
-    });
-  }
+  if(contact){contact.addEventListener('submit',async function(e){
+    e.preventDefault();if(!contact.reportValidity())return;
+    await send(contact,{type:'contact',name:field(contact,'Name'),contact:field(contact,'Contact'),email:field(contact,'Email'),message:field(contact,'Message')},'Message sent successfully. Thank you.');
+  });}
 })();
 </script>
 </body>
