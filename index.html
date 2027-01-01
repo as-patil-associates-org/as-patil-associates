@@ -386,6 +386,13 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 .role:hover,.fact-box:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(9,56,50,.12)}
 @media(max-width:620px){.icon-link{width:72px;height:72px}.icon-link svg{width:40px;height:40px}.svc-item summary{padding-right:58px}.svc-item summary::after{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.js .reveal,.js .sec-head .rule{opacity:1!important;transform:none!important;transition:none!important}.hero-logo,.founder-photo-wrap{transform:none!important}}
+
+/* Plus/minus exact centre: integer bar sizes centred in the circle both states */
+.svc-item summary::before{display:none!important}
+.svc-item summary::after{right:6px;top:50%;width:44px;height:44px;transform:translateY(-50%);transform-origin:center center;background-origin:border-box;background-position:center center;background-repeat:no-repeat;background-size:18px 2px,2px 18px}
+.svc-item[open] summary::after{background-color:var(--teal);background-image:linear-gradient(#FFFFFF,#FFFFFF);background-size:18px 2px;background-position:center center}
+.svc-item summary:hover::after,.svc-item[open] summary:hover::after{transform:translateY(-50%) scale(1.06)}
+@media(max-width:620px){.svc-item summary::after{width:40px;height:40px;background-size:18px 2px,2px 18px}.svc-item[open] summary::after{background-size:18px 2px}}
 </style>
 </head>
 <body>
