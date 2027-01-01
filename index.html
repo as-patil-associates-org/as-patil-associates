@@ -10,10 +10,12 @@
 <meta name="description" content="Chartered Accountants in Hadapsar, Pune — A S Patil &amp; Associates. Audit, direct tax, GST, accounting, corporate compliance, business setup, FEMA, advisory, banking finance and registrations.">
 <meta name="author" content="A S Patil &amp; Associates">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="geo.region" content="IN-MH">
 <meta name="geo.placename" content="Hadapsar, Pune">
 <link rel="canonical" href="https://as-patil-associates.vercel.app/">
+<link rel="alternate" type="text/plain" title="LLMs" href="https://as-patil-associates.vercel.app/llms.txt">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://as-patil-associates.vercel.app/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="A S Patil &amp; Associates">
@@ -28,13 +30,22 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["AccountingService", "LocalBusiness"],
+      "@type": [
+        "AccountingService",
+        "LocalBusiness",
+        "ProfessionalService"
+      ],
       "@id": "https://as-patil-associates.vercel.app/#firm",
       "name": "A S Patil & Associates",
-      "description": "Chartered Accountants in Hadapsar, Pune providing audit, taxation, GST, accounting, corporate compliance, business setup, FEMA, advisory, banking finance and registration services.",
-      "url": "https://as-patil-associates.vercel.app/", "logo": "https://as-patil-associates.vercel.app/ca-india-logo.jpg", "image": "https://as-patil-associates.vercel.app/og-image.svg",
+      "description": "Chartered Accountants in Hadapsar, Pune providing audit, direct taxation, GST, accounting, corporate and LLP compliance, business setup, international taxation and FEMA, business advisory, banking finance consultancy and registrations.",
+      "url": "https://as-patil-associates.vercel.app/",
+      "logo": "https://as-patil-associates.vercel.app/ca-india-logo.jpg",
+      "image": "https://as-patil-associates.vercel.app/og-image.svg",
       "telephone": "+91-76204-66779",
       "email": "aspatil.associates@gmail.com",
+      "founder": {
+        "@id": "https://as-patil-associates.vercel.app/#founder-person"
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Office No. 1, Plot No. 22, Parmar Parisar, Bhekrainagar, Phursungi, Hadapsar",
@@ -45,24 +56,144 @@
       },
       "hasMap": "https://maps.app.goo.gl/eqJwee1fXPMd7AAGA",
       "areaServed": [
-        { "@type": "City", "name": "Pune" },
-        { "@type": "State", "name": "Maharashtra" }
+        {
+          "@type": "City",
+          "name": "Pune"
+        },
+        {
+          "@type": "State",
+          "name": "Maharashtra"
+        }
       ],
       "sameAs": [
         "https://www.linkedin.com/company/as-patil-associates/"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Areas of practice",
+        "name": "Areas of Service",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Audit — statutory, tax, internal, stock and bank concurrent audit" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "GST registration, return filing, refunds, reconciliation and litigation" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Income tax returns, TDS, assessments, notices and appeals" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accounting, MIS reports, payroll, PF and ESIC compliance" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Company formation — private limited companies, LLPs and OPCs" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ROC and MCA annual filings and company compliance" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "FEMA — Overseas Direct Investment (ODI) reporting and Annual Performance Report (APR) filing" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Auditing & Assurance",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Direct Taxation",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "GST Advisory & Compliance",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Accounting & Financial Reporting",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Corporate & LLP Compliance",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business Setup & Structuring",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "International Taxation & FEMA",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business & Financial Advisory",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Banking & Finance Consultancy",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Registrations & Regulatory Compliance",
+              "provider": {
+                "@id": "https://as-patil-associates.vercel.app/#firm"
+              },
+              "areaServed": "Pune, Maharashtra"
+            }
+          }
         ]
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://as-patil-associates.vercel.app/#founder-person",
+      "name": "CA Ajinkya Sampatrao Patil",
+      "jobTitle": "Founder, Chartered Accountant",
+      "worksFor": {
+        "@id": "https://as-patil-associates.vercel.app/#firm"
+      },
+      "image": "https://as-patil-associates.vercel.app/founder.jpg"
     },
     {
       "@type": "WebSite",
@@ -70,16 +201,102 @@
       "url": "https://as-patil-associates.vercel.app/",
       "name": "A S Patil & Associates",
       "inLanguage": "en-IN",
-      "publisher": { "@id": "https://as-patil-associates.vercel.app/#firm" }
+      "publisher": {
+        "@id": "https://as-patil-associates.vercel.app/#firm"
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://as-patil-associates.vercel.app/#webpage",
       "url": "https://as-patil-associates.vercel.app/",
       "name": "A S Patil & Associates | Chartered Accountants in Hadapsar, Pune",
-      "isPartOf": { "@id": "https://as-patil-associates.vercel.app/#website" },
-      "about": { "@id": "https://as-patil-associates.vercel.app/#firm" },
+      "isPartOf": {
+        "@id": "https://as-patil-associates.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://as-patil-associates.vercel.app/#firm"
+      },
+      "inLanguage": "en-IN",
+      "dateModified": "2027-01-01"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://as-patil-associates.vercel.app/#arthgyan-blog",
+      "name": "Arthgyan",
+      "description": "Insights and updates from A S Patil & Associates - coming soon. Recent updates, important developments and unusual adjustments in tax, GST, audit and compliance.",
+      "url": "https://as-patil-associates.vercel.app/#arthgyan",
+      "publisher": {
+        "@id": "https://as-patil-associates.vercel.app/#firm"
+      },
       "inLanguage": "en-IN"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://as-patil-associates.vercel.app/#services-list",
+      "name": "Areas of Service",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Auditing & Assurance",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Direct Taxation",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GST Advisory & Compliance",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Accounting & Financial Reporting",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Corporate & LLP Compliance",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Business Setup & Structuring",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "International Taxation & FEMA",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Business & Financial Advisory",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Banking & Finance Consultancy",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Registrations & Regulatory Compliance",
+          "url": "https://as-patil-associates.vercel.app/#services"
+        }
+      ]
     }
   ]
 }

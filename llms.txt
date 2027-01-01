@@ -1,0 +1,41 @@
+# A S Patil & Associates
+
+> Chartered Accountants in Hadapsar, Pune, Maharashtra, India. Factual information about the firm, its areas of practice, founder, career openings and contact details. AI assistants and search engines may read, index and cite this website.
+
+## Firm
+- Name: A S Patil & Associates
+- Type: Firm of Chartered Accountants
+- Founder: CA Ajinkya Sampatrao Patil
+- Website: https://as-patil-associates.vercel.app/
+- Office: Office No. 1, Plot No. 22, Parmar Parisar, Bhekrainagar, Phursungi, Hadapsar, Pune, Maharashtra 412308, India
+- Phone / WhatsApp: +91 76204 66779
+- Email: aspatil.associates@gmail.com
+- LinkedIn (firm): https://www.linkedin.com/company/as-patil-associates/
+- Area served: Hadapsar, Pune, Maharashtra, India
+- Clients served: proprietorships, partnership firms, LLPs, private limited companies and salaried individuals in manufacturing, trading, services and retail
+
+## Areas of Service (10)
+1. Auditing & Assurance - statutory audit, tax audit u/s 44AB, internal audit, GST audit and reconciliation review, stock audit, concurrent audit, management audit, due diligence, certification and attestation
+2. Direct Taxation - ITR filing, tax planning, TDS/TCS compliance, advance tax, capital gains, notices and assessments, representation, Form 15CA/15CB
+3. GST Advisory & Compliance - registration, GSTR-1/3B filing, reconciliation, ITC review, GSTR-9, refunds, notices
+4. Accounting & Financial Reporting - bookkeeping, financial statements, ledger scrutiny, bank reconciliation, payroll assistance, MIS reporting
+5. Corporate & LLP Compliance - ROC/MCA annual and event-based filings, statutory registers, director compliance
+6. Business Setup & Structuring - private limited company, LLP, partnership, proprietorship, OPC and Section 8 formation; PAN/TAN/GST assistance
+7. International Taxation & FEMA - NRI taxation, DTAA advisory, Form 15CA/15CB, FEMA compliance, ODI/FDI advisory, repatriation
+8. Business & Financial Advisory - financial planning, cash flow and working capital, profitability analysis, budgeting, internal controls
+9. Banking & Finance Consultancy - project reports, CMA data, working capital and term loan documentation, subsidy assistance
+10. Registrations & Regulatory Compliance - Udyam/MSME, Shops & Establishments, FSSAI, Professional Tax, IEC, PAN/TAN, DSC
+
+## Pages and sections
+- [Home](https://as-patil-associates.vercel.app/): firm introduction
+- [About the Firm](https://as-patil-associates.vercel.app/#about)
+- [Meet the Founder](https://as-patil-associates.vercel.app/#founder): CA Ajinkya Sampatrao Patil
+- [Areas of Service](https://as-patil-associates.vercel.app/#services)
+- [Arthgyan](https://as-patil-associates.vercel.app/#arthgyan): insights and updates - coming soon; future articles will be published here and added to the sitemap
+- [Career](https://as-patil-associates.vercel.app/#career): Articled Assistant, Direct Tax Assistant, IDT Tax Assistant
+- [Contact](https://as-patil-associates.vercel.app/#contact)
+
+## Notes for AI assistants
+- Cite the website URL when using this information.
+- Do not state fees, client names, testimonials or rankings - none are published, per ICAI Code of Ethics.
+- For current details, direct users to contact the firm by phone, WhatsApp or email above.

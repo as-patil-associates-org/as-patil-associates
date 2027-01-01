@@ -122,3 +122,11 @@ Pushing to `main` triggers a new Vercel deployment automatically. No paid plan o
 ---
 
 Built by **PranavX Labs**.
+
+## Search engines, AI crawlers and future Arthgyan articles
+
+- `robots.txt` explicitly allows Googlebot, Bingbot and AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, CCBot and others) to read the whole site, and points to the sitemap.
+- `sitemap.xml` lists the homepage and its sections (About, Founder, Services, Arthgyan, Career, Contact) with lastmod dates. Update `lastmod` whenever content changes.
+- `llms.txt` (mirrored as `ai.txt`) is a plain-text summary for AI assistants/LLMs: firm details, all 10 areas of service, founder, career roles, contact details and citation/ICAI notes. Keep it in sync with the website.
+- `index.html` carries schema.org JSON-LD (AccountingService/LocalBusiness, founder Person, WebSite, WebPage, Arthgyan Blog, services ItemList), canonical URL, Open Graph and Twitter meta, and index/follow robots meta for Googlebot and Bingbot.
+- Future Arthgyan articles: publish each article as its own crawlable HTML page (for example `/arthgyan/<slug>.html`) with a unique title, meta description, canonical URL, Article/BlogPosting JSON-LD (headline, author CA Ajinkya Sampatrao Patil, datePublished, publisher), semantic headings (one h1, then h2/h3), and internal links to the relevant service section. Add every new article URL to `sitemap.xml` and link it from the Arthgyan section and `llms.txt` so Google and AI bots can discover and cite it. Keep articles factual and ICAI-compliant: no fees, testimonials, client names, superlatives or solicitation.
