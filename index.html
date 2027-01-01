@@ -461,14 +461,14 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 <section class="arthgyan" id="arthgyan" aria-labelledby="arthgyan-heading"><div class="wrap"><div class="sec-head"><p class="eyebrow">Arthgyan</p><h2 id="arthgyan-heading">Insights and updates</h2><p>Recent updates, important developments and relevant topics.</p><div class="rule" style="margin-inline:auto"></div></div><span class="coming">Coming Soon</span></div></section>
 
 <section class="career" id="career" aria-labelledby="career-heading"><div class="wrap"><div class="sec-head"><p class="eyebrow">Career</p><h2 id="career-heading">Work with us</h2><div class="rule"></div></div><div class="role-grid"><div class="role"><h3>Articled Assistant</h3></div><div class="role"><h3>Direct Tax Assistant</h3></div><div class="role"><h3>IDT Tax Assistant</h3></div></div>
-<form class="form" action="mailto:aspatil.associates@gmail.com?subject=Career%20Application%20-%20A%20S%20Patil%20%26%20Associates" method="post" enctype="text/plain">
+<form class="form" id="career-form">
 <label>Name<input name="Name" required></label><label>Contact Details<input name="Contact" required></label><label>Email<input type="email" name="Email" required></label>
 <label>Role<select name="Role" required><option>Articled Assistant</option><option>Direct Tax Assistant</option><option>IDT Tax Assistant</option></select></label>
-<label class="full">Resume Upload<input type="file" name="Resume"></label><p class="full" style="margin:0;color:var(--muted)">Submit opens your email app. Please attach your resume there before sending.</p>
+<label class="full">Resume Upload<input type="file" name="Resume"></label><p class="full" style="margin:0;color:var(--muted)">Apply opens your email app with your details filled in. Please attach your resume in the email before sending — a file selected here cannot be attached automatically.</p>
 <button class="btn btn-call full" type="submit">Apply Here</button></form></div></section>
 
 <section id="contact" aria-labelledby="contact-heading"><div class="wrap"><div class="sec-head"><p class="eyebrow">Get in Touch With Us</p><h2 id="contact-heading">Contact Us</h2><div class="rule"></div></div><div class="contact-wrap">
-<form class="form" action="mailto:aspatil.associates@gmail.com?subject=Enquiry%20for%20A%20S%20Patil%20%26%20Associates" method="post" enctype="text/plain">
+<form class="form" id="contact-form">
 <label>Your Name<input name="Name" required></label><label>Contact<input name="Contact" required></label><label class="full">Email<input type="email" name="Email" required></label><label class="full">Message<textarea name="Message" rows="5" required></textarea></label><button class="btn btn-call" type="submit">Send</button></form>
 <div><div class="icon-row">
 <a class="icon-link mail" href="mailto:aspatil.associates@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2.5 6.2v11.3A1.5 1.5 0 0 0 4 19h1.5V8.1L2.5 6.2Z"/><path fill="#34A853" d="M21.5 6.2v11.3A1.5 1.5 0 0 1 20 19h-1.5V8.1l3-1.9Z"/><path fill="#FBBC04" d="M18.5 5.4v2.7L12 12.9 5.5 8.1V5.4L12 10l6.5-4.6Z"/><path fill="#EA4335" d="M5.5 5.4 12 10l6.5-4.6A1.5 1.5 0 0 0 17.6 5H6.4a1.5 1.5 0 0 0-.9.4Z"/><path fill="#C5221F" d="M2.5 6.2 5.5 8.1V5.4a1.5 1.5 0 0 0-2.4-.9c-.4.3-.6.8-.6 1.7Z"/><path fill="#188038" d="M21.5 6.2l-3 1.9V5.4a1.5 1.5 0 0 1 2.4-.9c.4.3.6.8.6 1.7Z"/></svg></a>
@@ -611,6 +611,52 @@ document.getElementById('year').textContent = new Date().getFullYear();
       }
     });
   });
+})();
+
+// Career / Contact: compose an email in the visitor's mail app via a mailto
+// link built in JS. The form itself is never submitted (no form action), so
+// browsers do not show the "information you're about to submit is not
+// secure" warning that a mailto form action triggers.
+(function(){
+  var TO='aspatil.associates@gmail.com';
+  function field(form,name){var el=form.elements[name];return el?String(el.value||'').trim():'';}
+  function compose(subject,lines){
+    window.location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  }
+  var career=document.getElementById('career-form');
+  if(career){
+    career.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!career.reportValidity()) return;
+      var role=field(career,'Role');
+      var resume=career.elements['Resume'];
+      var resumeName=(resume&&resume.files&&resume.files[0])?resume.files[0].name:'';
+      compose('Career Application - '+role+' - A S Patil & Associates',[
+        'Name: '+field(career,'Name'),
+        'Contact Details: '+field(career,'Contact'),
+        'Email: '+field(career,'Email'),
+        'Role: '+role,
+        resumeName?('Resume file: '+resumeName+' (please attach this file to this email before sending)'):'Resume: please attach your resume to this email before sending.',
+        '',
+        'Please attach your resume to this email before sending.'
+      ]);
+    });
+  }
+  var contact=document.getElementById('contact-form');
+  if(contact){
+    contact.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!contact.reportValidity()) return;
+      compose('Enquiry for A S Patil & Associates',[
+        'Your Name: '+field(contact,'Name'),
+        'Contact: '+field(contact,'Contact'),
+        'Email: '+field(contact,'Email'),
+        '',
+        'Message:',
+        field(contact,'Message')
+      ]);
+    });
+  }
 })();
 </script>
 </body>
