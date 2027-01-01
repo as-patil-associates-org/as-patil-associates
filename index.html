@@ -366,6 +366,13 @@ section{padding:64px 0}.hero{padding:48px 0 56px}.hero-logo{width:150px;height:a
 .svc-item summary:hover::after{transform:translateY(-50%) scale(1.06)}
 .svc-item[open] summary::after{background-size:17px 2.5px;transform:translateY(-50%)}
 .svc-item[open] summary:hover::after{transform:translateY(-50%) scale(1.06)}
+/* Minus fix: the earlier [open] background shorthand reset position/repeat,
+   tiling the white gradient over the whole circle. Reset explicitly and draw
+   the minus as a centred bar so it is always visible on the teal fill. */
+.svc-item summary::before{content:"";position:absolute;right:19px;top:50%;transform:translateY(-50%);width:18px;height:3.5px;border-radius:2px;background:#FFFFFF;opacity:0;pointer-events:none;z-index:2;transition:opacity .2s ease}
+.svc-item[open] summary::after{content:"";background-color:var(--teal);background-image:none;background-position:center;background-repeat:no-repeat;border-color:var(--teal);color:#FFFFFF}
+.svc-item[open] summary::before{opacity:1}
+@media(max-width:620px){.svc-item summary::before{right:17px}}
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s);will-change:opacity,transform}
 .js .reveal.from-left{transform:translateX(-28px)}
 .js .reveal.from-right{transform:translateX(28px)}
