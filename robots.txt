@@ -1,83 +1,137 @@
 # A S Patil & Associates - search and AI crawlers welcome
 User-agent: Googlebot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Googlebot-Image
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Googlebot-News
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Slurp
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Applebot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: CCBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Meta-ExternalFetcher
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: YouBot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Bytespider
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 Sitemap: https://as-patil-associates.vercel.app/sitemap.xml

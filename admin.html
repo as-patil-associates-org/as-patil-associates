@@ -82,7 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
       <label for="postSlug">URL slug</label><input id="postSlug" maxlength="80" placeholder="auto from title if empty">
       <label for="postTopic">Subject / Topic</label><input id="postTopic" maxlength="120" placeholder="e.g. GST, Income Tax, Audit">
       <label for="postAuthor">Author</label><input id="postAuthor" maxlength="120">
-      <label for="postContent">Content *</label><textarea id="postContent" rows="10"></textarea>
+      <label for="postContent">Content *</label><textarea id="postContent" rows="10" maxlength="30000"></textarea>
       <label for="postSeoTitle">SEO title</label><input id="postSeoTitle" maxlength="200">
       <label for="postSeoDesc">SEO description</label><textarea id="postSeoDesc" rows="2" maxlength="320"></textarea>
       <label for="postAttachment">Attachment link (optional)</label><input id="postAttachment" placeholder="https://...">
@@ -133,7 +133,7 @@ let items=[],posts=[],timer=null,expiresAt=0,sessionInfo=null,postFilter='all';
 const CAREER=['new','under-review','shortlisted','rejected','selected'];
 const ENQUIRY=['new','in-progress','resolved','archived'];
 const viewCount=p=>{const n=Number(p&&p.views);return Number.isFinite(n)&&n>0?Math.floor(n):0;};
-const ist=iso=>iso?new Date(iso).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const ist=iso=>{const d=iso?new Date(iso):null;return d&&!isNaN(d)?d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';};
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
 async function api(url,opts={}){
   const r=await fetch(url,{headers:{'Content-Type':'application/json'},...opts});
@@ -162,21 +162,29 @@ async function sendOtp(){
   await api('/api/auth',{method:'POST',body:JSON.stringify({action:'login',email:$('email').value,password:$('pw').value})});
 }
 $('loginBtn').addEventListener('click',async()=>{
-  $('loginErr').textContent='Sending OTP…';
-  try{await sendOtp();$('login').classList.add('hidden');$('otpBox').classList.remove('hidden');$('otpErr').textContent='';}
+  if(!$('email').value.trim()||!$('pw').value){$('loginErr').textContent='Enter email and password.';return;}
+  $('loginBtn').disabled=true;$('loginErr').textContent='Sending OTP…';
+  try{await sendOtp();$('login').classList.add('hidden');$('otpBox').classList.remove('hidden');$('otpErr').textContent='';$('otp').focus();}
   catch(e){$('loginErr').textContent=e.message;}
+  $('loginBtn').disabled=false;
 });
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
+$('email').addEventListener('keydown',e=>{if(e.key==='Enter')$('pw').focus();});
+$('otp').addEventListener('keydown',e=>{if(e.key==='Enter')$('verifyBtn').click();});
 $('resendBtn').addEventListener('click',async()=>{
-  $('otpErr').textContent='Resending…';
+  $('resendBtn').disabled=true;$('otpErr').textContent='Resending…';
   try{await sendOtp();$('otpErr').textContent='New OTP sent.';}
   catch(e){$('otpErr').textContent=e.message;}
+  $('resendBtn').disabled=false;
 });
 $('verifyBtn').addEventListener('click',async()=>{
-  $('otpErr').textContent='Verifying…';
+  if(!/^\d{6}$/.test($('otp').value.trim())){$('otpErr').textContent='Enter the 6-digit OTP.';return;}
+  $('verifyBtn').disabled=true;$('otpErr').textContent='Verifying…';
   try{
     const d=await api('/api/auth',{method:'POST',body:JSON.stringify({action:'verify',otp:$('otp').value})});
     $('otp').value='';$('pw').value='';expiresAt=d.expiresAt||Date.now()+1800000;openPortal();
   }catch(e){$('otpErr').textContent=e.message;}
+  $('verifyBtn').disabled=false;
 });
 $('logoutBtn').addEventListener('click',async()=>{
   try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})});}catch(e){}
@@ -188,8 +196,8 @@ $('logoutAllBtn').addEventListener('click',async()=>{
   catch(e){$('settingsErr').textContent=e.message;}
 });
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
+  document.querySelectorAll('.tabs button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});
+  b.classList.add('active');b.setAttribute('aria-selected','true');
   ['overview','career','enquiries','posts','activity','settings'].forEach(t=>
     $('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
   if(b.dataset.tab==='activity')loadActivity();
@@ -201,7 +209,7 @@ function recordCard(i){
   card.append(el('small',ist(i.submittedAt)+' IST'));
   const contact=el('p');contact.append(document.createTextNode('Contact: '+i.contact));
   contact.append(el('br'));contact.append(document.createTextNode('Email: '));
-  const mail=el('a',i.email);mail.href='mailto:'+i.email;contact.append(mail);card.append(contact);
+  const mail=el('a',i.email);mail.href='mailto:'+encodeURIComponent(i.email||'');contact.append(mail);card.append(contact);
   if(i.message)card.append(el('p',i.message));
   if(i.hasResume){
     const p=el('p');const a=el('a','Download resume ('+(i.resumeName||'file')+')');
@@ -212,7 +220,7 @@ function recordCard(i){
   (i.type==='career'?CAREER:ENQUIRY).forEach(s=>{
     const o=el('option',s.replace(/-/g,' '));o.value=s;if(s===(i.status||'new'))o.selected=true;sel.append(o);
   });
-  const notes=el('input');notes.placeholder='Internal notes';notes.value=i.notes||'';
+  const notes=el('input');notes.placeholder='Internal notes';notes.maxLength=2000;notes.value=i.notes||'';
   notes.setAttribute('aria-label','Internal notes for '+i.name);
   const save=el('button','Save');save.type='button';
   const msg=el('span',null,'ok');
@@ -306,7 +314,7 @@ function editPost(id){
   $('postSeoDesc').value=p.seoDescription||'';$('postAttachment').value=p.attachmentUrl||'';
   $('postSources').value=linksToText(p.sourceLinks);$('postInternal').value=linksToText(p.internalLinks);
   $('postStatus').value=p.status;$('postFormTitle').textContent='Edit Post';
-  $('cancelEditBtn').classList.remove('hidden');window.scrollTo(0,0);
+  $('cancelEditBtn').classList.remove('hidden');$('postFormTitle').scrollIntoView({behavior:'smooth'});$('postTitle').focus();
 }
 function resetPostForm(){
   ['postId','postTitle','postSlug','postTopic','postAuthor','postContent','postSeoTitle',
@@ -324,7 +332,8 @@ $('previewBtn').addEventListener('click',()=>{
   box.append(el('h3','Preview (not saved)'),card);
 });
 $('savePostBtn').addEventListener('click',async()=>{
-  $('postErr').textContent='Saving…';
+  if(!$('postTitle').value.trim()||!$('postContent').value.trim()){$('postErr').textContent='Title and content are required.';return;}
+  $('savePostBtn').disabled=true;$('postErr').textContent='Saving…';
   const body={id:$('postId').value,title:$('postTitle').value,slug:$('postSlug').value,
     topic:$('postTopic').value,author:$('postAuthor').value,content:$('postContent').value,
     seoTitle:$('postSeoTitle').value,seoDescription:$('postSeoDesc').value,
@@ -334,6 +343,7 @@ $('savePostBtn').addEventListener('click',async()=>{
     await api('/api/posts',{method:body.id?'PUT':'POST',body:JSON.stringify(body)});
     $('postErr').textContent='Saved.';resetPostForm();loadPosts();
   }catch(e){$('postErr').textContent=e.message;}
+  $('savePostBtn').disabled=false;
 });
 async function loadPosts(){
   try{posts=(await api('/api/posts?all=1')).posts;renderPosts();renderOverview();}
@@ -353,11 +363,25 @@ async function loadActivity(){
       tr.append(el('td',ist(l.at)),el('td',l.action),el('td',details));
       table.append(tr);
     });
-    box.replaceChildren(table);
+    const wrap=el('div');wrap.style.overflowX='auto';wrap.append(table);box.replaceChildren(wrap);
   }catch(e){box.replaceChildren(el('p','Could not load activity: '+e.message,'err'));}
 }
-$('csvBtn').addEventListener('click',()=>{window.location.href='/api/admin?export=csv';});
-$('backupBtn').addEventListener('click',()=>{window.location.href='/api/admin?export=backup';});
+async function downloadExport(kind,btn){
+  btn.disabled=true;
+  try{
+    const r=await fetch('/api/admin?export='+kind);
+    if(r.status===401){showLogin('Session expired. Please log in again.');return;}
+    if(!r.ok)throw new Error('Export failed. Please retry.');
+    const blob=await r.blob();
+    const name=(r.headers.get('Content-Disposition')||'').match(/filename="([^"]+)"/);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=name?name[1]:(kind==='csv'?'enquiries.csv':'backup.json');
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){$('portalErr').textContent=e.message;}
+  btn.disabled=false;
+}
+$('csvBtn').addEventListener('click',e=>downloadExport('csv',e.currentTarget));
+$('backupBtn').addEventListener('click',e=>downloadExport('backup',e.currentTarget));
 async function openPortal(){
   $('login').classList.add('hidden');$('otpBox').classList.add('hidden');
   $('portal').classList.remove('hidden');$('portalErr').textContent='';
