@@ -5,8 +5,9 @@ import {
 } from './_auth.js';
 
 // Arthgyan posts, private JSON in Vercel Blob (posts/<id>.json).
-// Public GET: published only, SEO/internal fields included for rendering.
-// Create/edit/delete + full list (?all=1): OTP session + same-origin only.
+// Public GET: published only (draft/archived never public), views included.
+// Public POST {action:'view'}: increments views once per visitor cookie.
+// Create/edit/delete/archive/publish + full list (?all=1): OTP session only.
 const clean = (v, max) => String(v || '').trim().slice(0, max);
 export function validUrl(u) {
   if (!u) return true;
@@ -20,8 +21,27 @@ function linkList(v) {
     label: clean(l && l.label, 120), url: clean(l && l.url, 500),
   })).filter(l => l.url && validUrl(l.url));
 }
+export const POST_STATUSES = ['published', 'draft', 'archived'];
+export function normalizeStatus(v) {
+  return POST_STATUSES.includes(v) ? v : 'published';
+}
+// Pure status transition for Instagram-style post management actions.
+export function nextStatus(action, current, beforeArchive) {
+  if (action === 'archive') return 'archived';
+  if (action === 'unarchive') return normalizeStatus(beforeArchive) === 'archived' ? 'draft' : normalizeStatus(beforeArchive || 'draft');
+  if (action === 'publish') return 'published';
+  if (action === 'unpublish') return 'draft';
+  return null;
+}
+export function seenPostIds(cookieHeader) {
+  const m = String(cookieHeader || '').match(/(?:^|;\s*)arthgyan_seen=([^;]*)/);
+  if (!m) return [];
+  try { return decodeURIComponent(m[1]).split(',').filter(x => /^[a-z0-9-]+$/.test(x)).slice(-50); }
+  catch { return []; }
+}
 async function allPosts() {
   const posts = await listJson('posts/');
+  for (const p of posts) { p.status = normalizeStatus(p.status); p.views = Number.isInteger(p.views) && p.views > 0 ? p.views : 0; }
   posts.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   return posts;
 }
@@ -40,13 +60,59 @@ export default async function handler(req, res) {
         posts: wantAll ? posts : posts.filter(p => p.status === 'published'),
       });
     }
-    if (!['POST', 'PUT', 'DELETE'].includes(req.method)) {
+    if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
       return res.status(405).json({ error: 'Method not allowed' });
     }
     noStore(res);
     if (!requireSameOrigin(req, res)) return;
-    if (!(await requireAuth(req, res))) return;
     const b = req.body || {};
+
+    // Public view counter: published posts only, once per visitor cookie.
+    if (req.method === 'POST' && b.action === 'view') {
+      const id = clean(b.id, 60);
+      if (!/^[a-z0-9-]+$/.test(id)) return res.status(400).json({ error: 'Invalid post id.' });
+      const post = await readJson(`posts/${id}.json`);
+      if (!post || normalizeStatus(post.status) !== 'published') {
+        return res.status(404).json({ error: 'Post not found.' });
+      }
+      post.views = Number.isInteger(post.views) && post.views > 0 ? post.views : 0;
+      const seen = seenPostIds(req.headers.cookie);
+      if (!seen.includes(id)) {
+        post.views += 1;
+        post.lastViewedAt = new Date().toISOString();
+        await writeJson(`posts/${id}.json`, post); // updatedAt untouched: no reordering
+        seen.push(id);
+        res.setHeader('Set-Cookie',
+          `arthgyan_seen=${encodeURIComponent(seen.slice(-50).join(','))}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30 * 24 * 3600}`);
+      }
+      return res.status(200).json({ ok: true, id, views: post.views });
+    }
+
+    if (!(await requireAuth(req, res))) return;
+
+    // Instagram-style actions: archive / unarchive / publish / unpublish.
+    if (req.method === 'PATCH') {
+      const id = clean(b.id, 60);
+      const action = clean(b.action, 20);
+      if (!/^[a-z0-9-]+$/.test(id)) return res.status(400).json({ error: 'Invalid post id.' });
+      const post = await readJson(`posts/${id}.json`);
+      if (!post) return res.status(404).json({ error: 'Post not found.' });
+      const from = normalizeStatus(post.status);
+      const to = nextStatus(action, from, post.statusBeforeArchive);
+      if (!to) return res.status(400).json({ error: 'Unknown action.' });
+      if (action === 'archive' && from !== 'archived') post.statusBeforeArchive = from;
+      if (action === 'unarchive') delete post.statusBeforeArchive;
+      post.status = to;
+      post.views = Number.isInteger(post.views) && post.views > 0 ? post.views : 0;
+      if (to === 'published') post.publishedAt = post.publishedAt || new Date().toISOString();
+      if (to === 'archived') post.archivedAt = new Date().toISOString(); else delete post.archivedAt;
+      post.updatedAt = new Date().toISOString();
+      await writeJson(`posts/${id}.json`, post);
+      const audit = { archive: 'post.archived', unarchive: 'post.unarchived',
+        publish: 'post.published', unpublish: 'post.unpublished' }[action];
+      await logActivity(audit, { postId: id, slug: post.slug || '', from, to });
+      return res.status(200).json({ ok: true, post });
+    }
 
     if (req.method === 'DELETE') {
       const id = clean(b.id, 60);
@@ -86,9 +152,15 @@ export default async function handler(req, res) {
       author: clean(b.author, 120),
       sourceLinks: linkList(b.sourceLinks),
       internalLinks: linkList(b.internalLinks),
-      status: b.status === 'draft' ? 'draft' : 'published',
+      status: normalizeStatus(b.status),
+      views: existing && Number.isInteger(existing.views) && existing.views > 0 ? existing.views : 0,
+      ...(existing && existing.statusBeforeArchive ? { statusBeforeArchive: existing.statusBeforeArchive } : {}),
+      ...(existing && existing.publishedAt ? { publishedAt: existing.publishedAt } : {}),
+      ...(existing && existing.lastViewedAt ? { lastViewedAt: existing.lastViewedAt } : {}),
       createdAt, updatedAt: new Date().toISOString(),
     };
+    if (post.status === 'published' && !post.publishedAt) post.publishedAt = post.updatedAt;
+    if (post.status === 'archived') post.archivedAt = (existing && existing.archivedAt) || post.updatedAt;
     const changed = existing
       ? Object.keys(post).filter(k => JSON.stringify(post[k]) !== JSON.stringify(existing[k]) && k !== 'updatedAt')
       : Object.keys(post);
