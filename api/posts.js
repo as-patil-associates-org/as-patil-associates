@@ -5,7 +5,8 @@ import {
 } from './_auth.js';
 
 // Arthgyan posts, private JSON in Vercel Blob (posts/<id>.json).
-// Public GET: published only (draft/archived never public), views included.
+// Public GET: published only (draft/archived never public); views are admin-only and stripped.
+// Admin GET ?all=1 (OTP session): full list including views.
 // Public POST {action:'view'}: increments views once per visitor cookie.
 // Create/edit/delete/archive/publish + full list (?all=1): OTP session only.
 const clean = (v, max) => String(v || '').trim().slice(0, max);
@@ -33,6 +34,14 @@ export function nextStatus(action, current, beforeArchive) {
   if (action === 'unpublish') return 'draft';
   return null;
 }
+export function normalizeViews(v) {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+export function publicPost(post) {
+  const { views, lastViewedAt, statusBeforeArchive, archivedAt, ...rest } = post;
+  return rest;
+}
 export function seenPostIds(cookieHeader) {
   const m = String(cookieHeader || '').match(/(?:^|;\s*)arthgyan_seen=([^;]*)/);
   if (!m) return [];
@@ -41,7 +50,7 @@ export function seenPostIds(cookieHeader) {
 }
 async function allPosts() {
   const posts = await listJson('posts/');
-  for (const p of posts) { p.status = normalizeStatus(p.status); p.views = Number.isInteger(p.views) && p.views > 0 ? p.views : 0; }
+  for (const p of posts) { p.status = normalizeStatus(p.status); p.views = normalizeViews(p.views); }
   posts.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   return posts;
 }
@@ -57,7 +66,7 @@ export default async function handler(req, res) {
       const posts = await allPosts();
       return res.status(200).json({
         ok: true,
-        posts: wantAll ? posts : posts.filter(p => p.status === 'published'),
+        posts: wantAll ? posts : posts.filter(p => p.status === 'published').map(publicPost),
       });
     }
     if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
@@ -75,7 +84,7 @@ export default async function handler(req, res) {
       if (!post || normalizeStatus(post.status) !== 'published') {
         return res.status(404).json({ error: 'Post not found.' });
       }
-      post.views = Number.isInteger(post.views) && post.views > 0 ? post.views : 0;
+      post.views = normalizeViews(post.views);
       const seen = seenPostIds(req.headers.cookie);
       if (!seen.includes(id)) {
         post.views += 1;
@@ -85,7 +94,7 @@ export default async function handler(req, res) {
         res.setHeader('Set-Cookie',
           `arthgyan_seen=${encodeURIComponent(seen.slice(-50).join(','))}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30 * 24 * 3600}`);
       }
-      return res.status(200).json({ ok: true, id, views: post.views });
+      return res.status(200).json({ ok: true, id }); // views count is admin-only
     }
 
     if (!(await requireAuth(req, res))) return;
@@ -103,7 +112,7 @@ export default async function handler(req, res) {
       if (action === 'archive' && from !== 'archived') post.statusBeforeArchive = from;
       if (action === 'unarchive') delete post.statusBeforeArchive;
       post.status = to;
-      post.views = Number.isInteger(post.views) && post.views > 0 ? post.views : 0;
+      post.views = normalizeViews(post.views);
       if (to === 'published') post.publishedAt = post.publishedAt || new Date().toISOString();
       if (to === 'archived') post.archivedAt = new Date().toISOString(); else delete post.archivedAt;
       post.updatedAt = new Date().toISOString();
@@ -153,7 +162,7 @@ export default async function handler(req, res) {
       sourceLinks: linkList(b.sourceLinks),
       internalLinks: linkList(b.internalLinks),
       status: normalizeStatus(b.status),
-      views: existing && Number.isInteger(existing.views) && existing.views > 0 ? existing.views : 0,
+      views: existing ? normalizeViews(existing.views) : 0,
       ...(existing && existing.statusBeforeArchive ? { statusBeforeArchive: existing.statusBeforeArchive } : {}),
       ...(existing && existing.publishedAt ? { publishedAt: existing.publishedAt } : {}),
       ...(existing && existing.lastViewedAt ? { lastViewedAt: existing.lastViewedAt } : {}),
