@@ -863,12 +863,23 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if(!d.posts||!d.posts.length) return; // keep Coming Soon
     box.innerHTML=d.posts.map(function(p){
       var date=p.createdAt?new Date(p.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-      return '<article class="post-card" id="arthgyan-'+esc(p.slug||p.id)+'"><p class="post-meta">'+esc(p.topic)+(p.topic&&date?' · ':'')+esc(date)+(p.author?' · '+esc(p.author):'')+'</p>'
+      return '<article class="post-card" id="arthgyan-'+esc(p.slug||p.id)+'"><p class="post-meta">'+esc(p.topic)+(p.topic&&date?' · ':'')+esc(date)+(p.author?' · '+esc(p.author):'')+' · <span data-views-for="'+esc(p.id)+'">👁 '+esc(p.views||0)+' views</span></p>'
         +'<h3>'+esc(p.title)+'</h3><div class="post-body">'+esc(p.content)+'</div>'
         +(p.attachmentUrl?'<p><a href="'+esc(p.attachmentUrl)+'" target="_blank" rel="noopener noreferrer">Attachment</a></p>':'')
         +links(p.sourceLinks,'Sources')+links(p.internalLinks,'Related')
         +'</article>';
     }).join('');
+    // Count one view per post per browser session (server also guards by cookie).
+    d.posts.forEach(function(p){
+      var key='arthgyan-viewed-'+p.id;
+      try{ if(sessionStorage.getItem(key)) return; sessionStorage.setItem(key,'1'); }catch(e){}
+      fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'view',id:p.id})})
+        .then(function(r){return r.json();})
+        .then(function(v){ var el=box.querySelector('[data-views-for="'+p.id+'"]');
+          if(el&&typeof v.views==='number') el.textContent='👁 '+v.views+' views'; })
+        .catch(function(){});
+    });
   }).catch(function(){ /* keep Coming Soon */ });
 })();
 </script>

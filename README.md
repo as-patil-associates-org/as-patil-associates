@@ -145,10 +145,12 @@ Admin portal: `/admin.html`
   minutes**, then automatic logout. No admin data is served without it.
 - Rate limits: 5 login attempts and 10 OTP attempts per IP per 15 minutes.
 - Sections: **Career Submissions**, **Enquiries**, and **Posts
-  (Arthgyan)** — create/edit/delete posts with title, subject/topic,
-  content, attachment link, source links and internal links, as
-  Published or Draft. Published posts appear automatically in the
-  website's Arthgyan section (loaded from `/api/posts`); drafts never do.
+  (Arthgyan)** — Instagram-style post management: all posts listed with
+  status (Published/Draft/Archived), per-post view counts, and
+  edit/publish/unpublish/archive/unarchive/delete actions, with status
+  filters and search. Views increment server-side once per visitor cookie.
+  Only Published posts appear in the website's Arthgyan section (loaded
+  from `/api/posts`); Draft and Archived posts never show publicly.
 - Passwords and OTPs are never logged; the OTP is stored only as a hash.
 
 ### One-time setup (CA account, free)
