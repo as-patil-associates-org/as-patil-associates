@@ -17,7 +17,11 @@ const RESUME_TYPES = {
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
 };
 const clean = (v, max) => String(v || '').trim().slice(0, max);
-const csvCell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+export function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // spreadsheet formula-injection guard
+  return '"' + s.replace(/"/g, '""') + '"';
+}
 
 async function submissions() {
   const items = await listJson('submissions/');

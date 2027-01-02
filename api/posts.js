@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import {
   requireAuth, readJson, writeJson, listJson, deleteBlob, noStore,
-  requireSameOrigin, logActivity, slugify,
+  requireSameOrigin, logActivity, slugify, rateLimited, clientIp,
 } from './_auth.js';
 
 // Arthgyan posts, private JSON in Vercel Blob (posts/<id>.json).
@@ -12,6 +12,7 @@ import {
 const clean = (v, max) => String(v || '').trim().slice(0, max);
 export function validUrl(u) {
   if (!u) return true;
+  if (/[\s\\\u0000-\u001f]/.test(u)) return false;
   if (u.startsWith('/') || u.startsWith('#')) return !u.startsWith('//');
   try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; }
   catch { return false; }
@@ -24,7 +25,7 @@ function linkList(v) {
 }
 export const POST_STATUSES = ['published', 'draft', 'archived'];
 export function normalizeStatus(v) {
-  return POST_STATUSES.includes(v) ? v : 'published';
+  return POST_STATUSES.includes(v) ? v : 'draft'; // fail-safe: unknown status is never public
 }
 // Pure status transition for Instagram-style post management actions.
 export function nextStatus(action, current, beforeArchive) {
@@ -87,6 +88,9 @@ export default async function handler(req, res) {
       post.views = normalizeViews(post.views);
       const seen = seenPostIds(req.headers.cookie);
       if (!seen.includes(id)) {
+        if (await rateLimited('view:' + clientIp(req), 60, 60 * 60 * 1000)) {
+          return res.status(200).json({ ok: true, id }); // silently stop counting spam
+        }
         post.views += 1;
         post.lastViewedAt = new Date().toISOString();
         await writeJson(`posts/${id}.json`, post); // updatedAt untouched: no reordering
@@ -126,6 +130,7 @@ export default async function handler(req, res) {
     if (req.method === 'DELETE') {
       const id = clean(b.id, 60);
       if (!/^[a-z0-9-]+$/.test(id)) return res.status(400).json({ error: 'Invalid post id.' });
+      if (!(await readJson(`posts/${id}.json`))) return res.status(404).json({ error: 'Post not found.' });
       await deleteBlob(`posts/${id}.json`);
       await logActivity('post.deleted', { postId: id });
       return res.status(200).json({ ok: true });

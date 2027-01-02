@@ -44,12 +44,15 @@ export function makeSession(version = 1, nowSeconds = Math.floor(Date.now() / 10
 // Version (revocation) is checked in requireAuth, which can read storage.
 export function verifySession(token, nowSeconds = Math.floor(Date.now() / 1000)) {
   try {
-    const [payload, sig] = String(token || '').split('.');
+    const parts = String(token || '').split('.');
+    if (parts.length !== 2) return null;
+    const [payload, sig] = parts;
     if (!payload || !sig) return null;
     const expected = crypto.createHmac('sha256', secret()).update(payload).digest('base64url');
     if (!safeEqual(sig, expected)) return null;
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString());
     if (data.sub !== adminEmail() || !(data.exp > nowSeconds)) return null;
+    if (!(data.iat <= nowSeconds + 60) || data.exp - data.iat > SESSION_SECONDS) return null;
     return data;
   } catch { return null; }
 }
@@ -107,7 +110,13 @@ export async function writeJson(pathname, data) {
 }
 export async function listJson(prefix, limit = 500) {
   const { list, get } = await blob();
-  const { blobs } = await list({ prefix, limit });
+  const blobs = [];
+  let cursor;
+  do { // paginate: Blob list() caps each page, older records must not vanish
+    const page = await list({ prefix, limit: Math.min(1000, limit - blobs.length), cursor });
+    blobs.push(...page.blobs);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor && blobs.length < limit);
   const items = [];
   for (const b of blobs) {
     try {
